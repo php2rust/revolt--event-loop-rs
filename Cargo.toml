@@ -1,0 +1,133 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.dependencies]
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "9901e8ade9308fb26146d49bac903d3589fb0499" }
+
+# Lints for every member (`[lints] workspace = true`), the same rule set as
+# symfony-rs and php2rust-compatibility-tools, plus the Google Rust style
+# guide's lints (https://google.github.io/styleguide/rustguide.html) shared
+# with php2rust.io-api; `#section` names the guide section.
+[workspace.lints.rust]
+# #when-and-how-to-write-documentation
+missing_docs = "warn"
+# #unsafe-code: nothing in this project needs unsafe code.
+unsafe_code = "forbid"
+# #no-unstable-features
+unstable_features = "deny"
+
+[workspace.lints.rustdoc]
+# #when-and-how-to-write-documentation
+broken_intra_doc_links = "warn"
+
+[workspace.lints.clippy]
+# The default groups (correctness, suspicious, style, complexity, perf) cover the
+# lints the guide names: ptr_arg, borrowed_box, should_implement_trait,
+# new_without_default, len_without_is_empty and wrong_self_convention, plus the
+# disallowed types and methods configured in clippy.toml.
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Pedantic lints that only add noise to a port.
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+# AGENTS.md rules: no panics on external input, no stubs or debug
+# output left behind. Tests may unwrap (clippy.toml).
+unwrap_used = "warn"
+expect_used = "warn"
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "deny"
+print_stdout = "warn"
+# Converter contract 0.1, section 3: never hold a lock across `.await`.
+await_holding_lock = "deny"
+
+# Code organization
+# #dont-use-glob-imports
+wildcard_imports = "warn"
+# #qualify-calls-to-top-level-functions-with-a-module-name
+absolute_paths = "warn"
+
+# Ownership and borrowing
+# #prefer-borrows-over-deep-copies
+redundant_clone = "warn"
+implicit_clone = "warn"
+needless_pass_by_value = "warn"
+
+# Function inputs and outputs
+# #accept-flexible-references-for-immutable-data
+ref_option = "warn"
+# #prefer-enum-over-bool-in-apis (thresholds in clippy.toml)
+fn_params_excessive_bools = "warn"
+struct_excessive_bools = "warn"
+
+# Documentation
+# #when-and-how-to-write-documentation: document panics.
+missing_panics_doc = "warn"
+
+# Nursery lints (clippy 1.100.1).
+# None has hits here: they keep new code clean.
+as_ptr_cast_mut = "warn"
+branches_sharing_code = "warn"
+clear_with_drain = "warn"
+coerce_container_to_any = "warn"
+collection_is_never_read = "warn"
+debug_assert_with_mut_call = "warn"
+derive_partial_eq_without_eq = "warn"
+doc_link_code = "warn"
+empty_enums = "warn"
+equatable_if_let = "warn"
+fallible_impl_from = "warn"
+future_not_send = "warn"
+imprecise_flops = "warn"
+iter_on_empty_collections = "warn"
+iter_on_single_items = "warn"
+iter_with_drain = "warn"
+large_stack_frames = "warn"
+literal_string_with_formatting_args = "warn"
+missing_const_for_fn = "warn"
+needless_collect = "warn"
+needless_pass_by_ref_mut = "warn"
+needless_type_cast = "warn"
+non_send_fields_in_send_ty = "warn"
+option_if_let_else = "warn"
+or_fun_call = "warn"
+path_buf_push_overwrite = "warn"
+read_zero_byte_vec = "warn"
+redundant_pub_crate = "warn"
+search_is_some = "warn"
+set_contains_or_insert = "warn"
+significant_drop_in_scrutinee = "warn"
+significant_drop_tightening = "warn"
+single_option_map = "warn"
+string_lit_as_bytes = "warn"
+suboptimal_flops = "warn"
+suspicious_operation_groupings = "warn"
+too_long_first_doc_paragraph = "warn"
+trailing_empty_array = "warn"
+trait_duplication_in_bounds = "warn"
+transmute_undefined_repr = "warn"
+trivial_regex = "warn"
+tuple_array_conversions = "warn"
+type_repetition_in_bounds = "warn"
+uninhabited_references = "warn"
+unnecessary_struct_initialization = "warn"
+unused_peekable = "warn"
+unused_rounding = "warn"
+use_self = "warn"
+useless_let_if_seq = "warn"
+volatile_composites = "warn"
+while_float = "warn"
+
+# Not enabled: exhaustive_enums and exhaustive_structs
+# (#apply-non_exhaustive-to-publicly-exposed-enums). They protect published APIs from
+# breaking changes; these crates are internal (publish = false).
+
+# Keep source locations for normal development without full debug symbols.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"
+

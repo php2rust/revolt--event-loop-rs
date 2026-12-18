@@ -1,0 +1,12 @@
+# The PHP oracle: PHP 8.4.27, the version the other php2rust ports record
+# with. It mounts only this repository; recorders load the pinned upstream
+# checkouts of scripts/fetch-upstream.sh from upstream/.
+#
+#   docker compose -f oracle/compose.yaml run --rm php oracle/manifest.php upstream/<vendor>/<package>
+services:
+  php:
+    image: php:8.4.27-cli-bookworm
+    entrypoint: ["php"]
+    working_dir: /work
+    volumes:
+      - ..:/work:ro
