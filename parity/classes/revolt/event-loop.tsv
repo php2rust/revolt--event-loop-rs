@@ -1,0 +1,27 @@
+# revolt/event-loop at 93999a4ffca70aaa3890c553001e9f8313a1895c: upstream file	classes	code lines	status	rust files
+src/EventLoop.php	EventLoop	141	ported	crates/event-loop/src/event_loop.rs
+src/EventLoop/CallbackType.php	CallbackType	11	ported	crates/event-loop/src/callback_type.rs
+src/EventLoop/Driver.php	Driver	29	ported	crates/event-loop/src/driver.rs
+src/EventLoop/Driver/EvDriver.php	EvDriver	153	pending	
+src/EventLoop/Driver/EventDriver.php	EventDriver	172	pending	
+src/EventLoop/Driver/IoPollDriver.php	IoPollDriver	284	pending	
+src/EventLoop/Driver/StreamSelectDriver.php	StreamSelectDriver	248	ported	crates/event-loop/src/driver.rs
+src/EventLoop/Driver/TracingDriver.php	TracingDriver	220	pending	
+src/EventLoop/Driver/UvDriver.php	UvDriver	213	pending	
+src/EventLoop/DriverFactory.php	DriverFactory	57	ported	crates/event-loop/src/event_loop.rs
+src/EventLoop/FiberLocal.php	FiberLocal	47	pending	
+src/EventLoop/Internal/AbstractDriver.php	AbstractDriver	482	ported	crates/event-loop/src/driver.rs
+src/EventLoop/Internal/ClosureHelper.php	ClosureHelper	21	ported	crates/event-loop/src/error.rs
+src/EventLoop/Internal/DeferCallback.php	DeferCallback	11	ported	crates/event-loop/src/driver.rs
+src/EventLoop/Internal/DriverCallback.php	DriverCallback	23	ported	crates/event-loop/src/driver.rs
+src/EventLoop/Internal/DriverSuspension.php	DriverSuspension	127	ported	crates/event-loop/src/suspension.rs
+src/EventLoop/Internal/SignalCallback.php	SignalCallback	18	ported	crates/event-loop/src/driver.rs
+src/EventLoop/Internal/StreamCallback.php	StreamCallback	12	ported	crates/event-loop/src/driver.rs
+src/EventLoop/Internal/StreamReadableCallback.php	StreamReadableCallback	11	ported	crates/event-loop/src/driver.rs
+src/EventLoop/Internal/StreamWritableCallback.php	StreamWritableCallback	11	ported	crates/event-loop/src/driver.rs
+src/EventLoop/Internal/TimerCallback.php	TimerCallback	20	ported	crates/event-loop/src/driver.rs
+src/EventLoop/Internal/TimerQueue.php	TimerQueue	88	ported	crates/event-loop/src/timer_queue.rs
+src/EventLoop/InvalidCallbackError.php	InvalidCallbackError	42	ported	crates/event-loop/src/error.rs
+src/EventLoop/Suspension.php	Suspension	8	ported	crates/event-loop/src/suspension.rs
+src/EventLoop/UncaughtThrowable.php	UncaughtThrowable	27	ported	crates/event-loop/src/error.rs
+src/EventLoop/UnsupportedFeatureException.php	UnsupportedFeatureException	5	ported	crates/event-loop/src/error.rs

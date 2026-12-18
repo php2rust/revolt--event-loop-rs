@@ -1,0 +1,468 @@
+# revolt/event-loop at 93999a4ffca70aaa3890c553001e9f8313a1895c: upstream test	method	status	rust test
+test/Driver/EvDriverTest.php	EvDriverTest::testCallbackReferenceInfo	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testCallbackRegistrationAndCancellationInfo	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testCallbackUnrefRerefRunResult	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testCancelAfterStreamIsClosed	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testCancelRemovesCallback	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testCorrectTimeoutIfBlockingBeforeActivate	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testCorrectTimeoutIfBlockingBeforeDelay	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testDeferCallbackUnrefRunResult	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testDeferEnabledInNextTick	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testDelayCallbackUnrefRunResult	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testDisableWithConsecutiveCancel	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testDisabledDeferReenableInSubsequentTick	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testDisablingPreventsSubsequentInvocation	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testEmptyRegularFileIsReadable	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testEnablingAllowsSubsequentInvocation	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testErrorHandlerCapturesUncaughtException	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testEventsNotExecutedInSameTickAsEnabled	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testExceptionOnEnableNonexistentCallback	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testExceptionOnReferenceNonexistentCallback	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testExecutionOrderGuarantees	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testHandle	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testImmediateExecution	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testImmediatelyCallbacksDoNotRecurseInSameTick	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testInitiallyDisabledOnSignalCallback	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testInitiallyDisabledWrite	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testInitiallyDisabledWriteIsTriggeredOnceEnabled	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testInvalidityOnDefer	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testInvalidityOnDelay	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testLargeDelayTimer	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testLargeRepeatTimer	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testLoopAllowsExceptionToBubbleUpDuringStart	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testLoopAllowsExceptionToBubbleUpFromRepeatingAlarmDuringStart	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testLoopDoesNotBlockOnNegativeTimerExpiration	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testLoopException	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testLoopStopPreventsTimerExecution	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testLoopTerminatesWithOnlyUnreferencedCallbacks	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testMicrotaskExecutedImmediatelyAfterCallback	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testMicrotaskExecutionDoesNotKeepReferenceToArgs	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testMicrotaskThrowingStillExecutesNextMicrotask	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testMultipleCallbacksOnSameDescriptor	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testNoMemoryLeak	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testOnErrorFailure	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testOnReadableCallbackUnrefRunResult	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testOnSignalCallback	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testOnSignalCallbackKeepAliveRunResult	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testOnWritable	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testOnWritableCallbackKeepAliveRunResult	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testOptionalCallbackDataPassedOnInvocation	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testReactorRunsUntilNoCallbacksRemain	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testReactorRunsUntilNoCallbacksRemainWhenStartedDeferred	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testRefusedStreamDoesNotSpin	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testRepeatCallbackUnrefRunResult	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testRethrowsFromCallbacks	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testRunExecutesEventsUntilExplicitlyStopped	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testShortTimerDoesNotBlockOtherTimers	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testSignalExecutionOrder	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testStreamDoesntSwallowExceptions	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testStreamParameterOrder	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testStreamWritableIfConnectFails	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testSuccessOnCancelNonexistentCallback	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testSuccessOnDisableNonexistentCallback	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testSuccessOnUnreferenceNonexistentCallback	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testSupported	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testTimerIntervalCountedWhenNotRunning	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testTimerParameterOrder	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testTwoShortRepeatTimersWorkAsExpected	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testUncaughtThrowableInstanceIsRethrownAsIs	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testUnreferencedDeferredCallbackStillExecutes	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EvDriverTest.php	EvDriverTest::testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop	n/a: the ext-ev driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testCallbackReferenceInfo	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testCallbackRegistrationAndCancellationInfo	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testCallbackUnrefRerefRunResult	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testCancelAfterStreamIsClosed	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testCancelRemovesCallback	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testCorrectTimeoutIfBlockingBeforeActivate	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testCorrectTimeoutIfBlockingBeforeDelay	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testDeferCallbackUnrefRunResult	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testDeferEnabledInNextTick	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testDelayCallbackUnrefRunResult	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testDisableWithConsecutiveCancel	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testDisabledDeferReenableInSubsequentTick	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testDisablingPreventsSubsequentInvocation	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testEmptyRegularFileIsReadable	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testEnablingAllowsSubsequentInvocation	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testErrorHandlerCapturesUncaughtException	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testEventsNotExecutedInSameTickAsEnabled	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testExceptionOnEnableNonexistentCallback	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testExceptionOnReferenceNonexistentCallback	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testExecutionOrderGuarantees	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testHandle	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testImmediateExecution	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testImmediatelyCallbacksDoNotRecurseInSameTick	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testInitiallyDisabledOnSignalCallback	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testInitiallyDisabledWrite	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testInitiallyDisabledWriteIsTriggeredOnceEnabled	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testInvalidityOnDefer	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testInvalidityOnDelay	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testLargeDelayTimer	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testLargeRepeatTimer	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testLoopAllowsExceptionToBubbleUpDuringStart	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testLoopAllowsExceptionToBubbleUpFromRepeatingAlarmDuringStart	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testLoopDoesNotBlockOnNegativeTimerExpiration	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testLoopException	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testLoopStopPreventsTimerExecution	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testLoopTerminatesWithOnlyUnreferencedCallbacks	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testMicrotaskExecutedImmediatelyAfterCallback	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testMicrotaskExecutionDoesNotKeepReferenceToArgs	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testMicrotaskThrowingStillExecutesNextMicrotask	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testMultipleCallbacksOnSameDescriptor	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testNoMemoryLeak	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testOnErrorFailure	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testOnReadableCallbackUnrefRunResult	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testOnSignalCallback	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testOnSignalCallbackKeepAliveRunResult	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testOnWritable	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testOnWritableCallbackKeepAliveRunResult	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testOptionalCallbackDataPassedOnInvocation	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testReactorRunsUntilNoCallbacksRemain	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testReactorRunsUntilNoCallbacksRemainWhenStartedDeferred	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testRefusedStreamDoesNotSpin	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testRepeatCallbackUnrefRunResult	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testRethrowsFromCallbacks	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testRunExecutesEventsUntilExplicitlyStopped	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testShortTimerDoesNotBlockOtherTimers	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testSignalExecutionOrder	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testStreamDoesntSwallowExceptions	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testStreamParameterOrder	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testStreamWritableIfConnectFails	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testSuccessOnCancelNonexistentCallback	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testSuccessOnDisableNonexistentCallback	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testSuccessOnUnreferenceNonexistentCallback	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testSupported	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testTimerIntervalCountedWhenNotRunning	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testTimerParameterOrder	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testTwoShortRepeatTimersWorkAsExpected	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testUncaughtThrowableInstanceIsRethrownAsIs	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testUnreferencedDeferredCallbackStillExecutes	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/EventDriverTest.php	EventDriverTest::testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop	n/a: the ext-event driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testAsyncSignals	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testCallbackReferenceInfo	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testCallbackRegistrationAndCancellationInfo	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testCallbackUnrefRerefRunResult	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testCancelAfterStreamIsClosed	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testCancelRemovesCallback	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testCorrectTimeoutIfBlockingBeforeActivate	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testCorrectTimeoutIfBlockingBeforeDelay	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testDeferCallbackUnrefRunResult	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testDeferEnabledInNextTick	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testDelayCallbackUnrefRunResult	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testDisableWithConsecutiveCancel	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testDisabledDeferReenableInSubsequentTick	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testDisablingPreventsSubsequentInvocation	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testEmptyRegularFileIsReadable	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testEnablingAllowsSubsequentInvocation	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testErrorHandlerCapturesUncaughtException	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testEventsNotExecutedInSameTickAsEnabled	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testExceptionOnEnableNonexistentCallback	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testExceptionOnReferenceNonexistentCallback	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testExecutionOrderGuarantees	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testHandle	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testImmediateExecution	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testImmediatelyCallbacksDoNotRecurseInSameTick	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testInitiallyDisabledOnSignalCallback	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testInitiallyDisabledWrite	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testInitiallyDisabledWriteIsTriggeredOnceEnabled	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testInvalidityOnDefer	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testInvalidityOnDelay	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testLargeDelayTimer	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testLargeRepeatTimer	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testLoopAllowsExceptionToBubbleUpDuringStart	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testLoopAllowsExceptionToBubbleUpFromRepeatingAlarmDuringStart	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testLoopDoesNotBlockOnNegativeTimerExpiration	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testLoopException	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testLoopStopPreventsTimerExecution	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testLoopTerminatesWithOnlyUnreferencedCallbacks	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testMicrotaskExecutedImmediatelyAfterCallback	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testMicrotaskExecutionDoesNotKeepReferenceToArgs	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testMicrotaskThrowingStillExecutesNextMicrotask	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testMoreFileDescriptorsThanFdSetSize	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testMultipleCallbacksOnSameDescriptor	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testNoMemoryLeak	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testOnErrorFailure	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testOnReadableCallbackUnrefRunResult	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testOnSignalCallback	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testOnSignalCallbackKeepAliveRunResult	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testOnWritable	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testOnWritableCallbackKeepAliveRunResult	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testOptionalCallbackDataPassedOnInvocation	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testReactorRunsUntilNoCallbacksRemain	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testReactorRunsUntilNoCallbacksRemainWhenStartedDeferred	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testRefusedStreamDoesNotSpin	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testRepeatCallbackUnrefRunResult	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testRethrowsFromCallbacks	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testRunExecutesEventsUntilExplicitlyStopped	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testShortTimerDoesNotBlockOtherTimers	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testSignalExecutionOrder	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testSignalInterruptingWaitIsDispatched	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testStreamDoesntSwallowExceptions	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testStreamParameterOrder	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testStreamWritableIfConnectFails	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testSuccessOnCancelNonexistentCallback	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testSuccessOnDisableNonexistentCallback	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testSuccessOnUnreferenceNonexistentCallback	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testSupportedIfTestsAreNotSkipped	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testTimerIntervalCountedWhenNotRunning	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testTimerParameterOrder	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testTwoShortRepeatTimersWorkAsExpected	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testUncaughtThrowableInstanceIsRethrownAsIs	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testUnreferencedDeferredCallbackStillExecutes	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/IoPollDriverTest.php	IoPollDriverTest::testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop	n/a: the ext-io_poll driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testActiveCallbackWithInvalidStream	n/a: the loop owns a watched stream until its callback is cancelled, so it cannot be closed while watched	
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testAsyncSignals	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testAsyncSignals
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testCallbackReferenceInfo	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testCallbackReferenceInfo
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testCallbackRegistrationAndCancellationInfo	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testCallbackRegistrationAndCancellationInfo
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testCallbackUnrefRerefRunResult	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testCallbackUnrefRerefRunResult
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testCancelAfterStreamIsClosed	n/a: the loop owns a watched stream until its callback is cancelled, so it cannot be closed while watched	
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testCancelRemovesCallback	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testCancelRemovesCallback
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testCorrectTimeoutIfBlockingBeforeActivate	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testCorrectTimeoutIfBlockingBeforeActivate
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testCorrectTimeoutIfBlockingBeforeDelay	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testCorrectTimeoutIfBlockingBeforeDelay
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testDeferCallbackUnrefRunResult	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testDeferCallbackUnrefRunResult
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testDeferEnabledInNextTick	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testDeferEnabledInNextTick
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testDelayCallbackUnrefRunResult	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testDelayCallbackUnrefRunResult
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testDisableWithConsecutiveCancel	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testDisableWithConsecutiveCancel
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testDisabledDeferReenableInSubsequentTick	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testDisabledDeferReenableInSubsequentTick
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testDisablingPreventsSubsequentInvocation	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testDisablingPreventsSubsequentInvocation
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testEmptyRegularFileIsReadable	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testEmptyRegularFileIsReadable
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testEnablingAllowsSubsequentInvocation	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testEnablingAllowsSubsequentInvocation
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testErrorHandlerCapturesUncaughtException	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testErrorHandlerCapturesUncaughtException
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testEventsNotExecutedInSameTickAsEnabled	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testEventsNotExecutedInSameTickAsEnabled
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testExceptionOnEnableNonexistentCallback	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testExceptionOnEnableNonexistentCallback
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testExceptionOnReferenceNonexistentCallback	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testExceptionOnReferenceNonexistentCallback
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testExecutionOrderGuarantees	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testExecutionOrderGuarantees
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testHandle	n/a: the Rust driver has no getHandle() (null for StreamSelectDriver)	
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testImmediateExecution	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testImmediateExecution
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testImmediatelyCallbacksDoNotRecurseInSameTick	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testImmediatelyCallbacksDoNotRecurseInSameTick
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testInitiallyDisabledOnSignalCallback	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testInitiallyDisabledOnSignalCallback
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testInitiallyDisabledWrite	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testInitiallyDisabledWrite
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testInitiallyDisabledWriteIsTriggeredOnceEnabled	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testInitiallyDisabledWriteIsTriggeredOnceEnabled
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testInvalidityOnDefer	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testInvalidityOnDefer
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testInvalidityOnDelay	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testInvalidityOnDelay
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testLargeDelayTimer	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testLargeDelayTimer
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testLargeRepeatTimer	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testLargeRepeatTimer
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testLoopAllowsExceptionToBubbleUpDuringStart	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testLoopAllowsExceptionToBubbleUpDuringStart
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testLoopAllowsExceptionToBubbleUpFromRepeatingAlarmDuringStart	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testLoopAllowsExceptionToBubbleUpFromRepeatingAlarmDuringStart
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testLoopDoesNotBlockOnNegativeTimerExpiration	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testLoopDoesNotBlockOnNegativeTimerExpiration
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testLoopException	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testLoopException
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testLoopStopPreventsTimerExecution	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testLoopStopPreventsTimerExecution
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testLoopTerminatesWithOnlyUnreferencedCallbacks	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testLoopTerminatesWithOnlyUnreferencedCallbacks
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testMicrotaskExecutedImmediatelyAfterCallback	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testMicrotaskExecutedImmediatelyAfterCallback
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testMicrotaskExecutionDoesNotKeepReferenceToArgs	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testMicrotaskExecutionDoesNotKeepReferenceToArgs
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testMicrotaskThrowingStillExecutesNextMicrotask	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testMicrotaskThrowingStillExecutesNextMicrotask
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testMultipleCallbacksOnSameDescriptor	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testMultipleCallbacksOnSameDescriptor
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testNoMemoryLeak	n/a: measures memory_get_usage(); Rust drops a callback's closure when the callback is removed	
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testOnErrorFailure	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testOnErrorFailure
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testOnReadableCallbackUnrefRunResult	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testOnReadableCallbackUnrefRunResult
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testOnSignalCallback	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testOnSignalCallback
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testOnSignalCallbackKeepAliveRunResult	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testOnSignalCallbackKeepAliveRunResult
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testOnWritable	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testOnWritable
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testOnWritableCallbackKeepAliveRunResult	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testOnWritableCallbackKeepAliveRunResult
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testOptionalCallbackDataPassedOnInvocation	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testOptionalCallbackDataPassedOnInvocation
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testReactorRunsUntilNoCallbacksRemain	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testReactorRunsUntilNoCallbacksRemain
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testReactorRunsUntilNoCallbacksRemainWhenStartedDeferred	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testReactorRunsUntilNoCallbacksRemainWhenStartedDeferred
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testRefusedStreamDoesNotSpin	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testRefusedStreamDoesNotSpin
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testRepeatCallbackUnrefRunResult	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testRepeatCallbackUnrefRunResult
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testRethrowsFromCallbacks	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testRethrowsFromCallbacks
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testRunExecutesEventsUntilExplicitlyStopped	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testRunExecutesEventsUntilExplicitlyStopped
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testShortTimerDoesNotBlockOtherTimers	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testShortTimerDoesNotBlockOtherTimers
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testSignalDuringStreamSelectIgnored	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testSignalDuringStreamSelectIgnored
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testSignalExecutionOrder	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testSignalExecutionOrder
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testStreamDoesntSwallowExceptions	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testStreamDoesntSwallowExceptions
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testStreamParameterOrder	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testStreamParameterOrder
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testStreamWritableIfConnectFails	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testStreamWritableIfConnectFails
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testSuccessOnCancelNonexistentCallback	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testSuccessOnCancelNonexistentCallback
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testSuccessOnDisableNonexistentCallback	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testSuccessOnDisableNonexistentCallback
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testSuccessOnUnreferenceNonexistentCallback	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testSuccessOnUnreferenceNonexistentCallback
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testTimerIntervalCountedWhenNotRunning	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testTimerIntervalCountedWhenNotRunning
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testTimerParameterOrder	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testTimerParameterOrder
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testTooLargeFileDescriptorSet	n/a: poll(2) has no FD_SETSIZE limit	
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testTwoShortRepeatTimersWorkAsExpected	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testTwoShortRepeatTimersWorkAsExpected
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testUncaughtThrowableInstanceIsRethrownAsIs	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testUncaughtThrowableInstanceIsRethrownAsIs
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testUnreferencedDeferredCallbackStillExecutes	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testUnreferencedDeferredCallbackStillExecutes
+test/Driver/StreamSelectDriverTest.php	StreamSelectDriverTest::testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop	ported	crates/event-loop/tests/driver/stream_select_driver_test.rs::testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop
+test/Driver/TimerQueueTest.php	TimerQueueTest::testHeapOrder	ported	crates/event-loop/tests/driver/timer_queue_test.rs::testHeapOrder
+test/Driver/TracingDriverTest.php	TracingDriverTest::testCallbackReferenceInfo	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testCallbackRegistrationAndCancellationInfo	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testCallbackUnrefRerefRunResult	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testCancelAfterStreamIsClosed	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testCancelRemovesCallback	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testCorrectTimeoutIfBlockingBeforeActivate	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testCorrectTimeoutIfBlockingBeforeDelay	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testDeferCallbackUnrefRunResult	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testDeferEnabledInNextTick	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testDelayCallbackUnrefRunResult	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testDisableWithConsecutiveCancel	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testDisabledDeferReenableInSubsequentTick	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testDisablingPreventsSubsequentInvocation	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testEmptyRegularFileIsReadable	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testEnablingAllowsSubsequentInvocation	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testErrorHandlerCapturesUncaughtException	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testEventsNotExecutedInSameTickAsEnabled	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testExceptionOnEnableNonexistentCallback	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testExceptionOnReferenceNonexistentCallback	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testExecutionOrderGuarantees	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testImmediateExecution	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testImmediatelyCallbacksDoNotRecurseInSameTick	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testInitiallyDisabledOnSignalCallback	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testInitiallyDisabledWrite	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testInitiallyDisabledWriteIsTriggeredOnceEnabled	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testInvalidityOnDefer	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testInvalidityOnDelay	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testLargeDelayTimer	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testLargeRepeatTimer	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testLoopAllowsExceptionToBubbleUpDuringStart	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testLoopAllowsExceptionToBubbleUpFromRepeatingAlarmDuringStart	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testLoopDoesNotBlockOnNegativeTimerExpiration	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testLoopException	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testLoopStopPreventsTimerExecution	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testLoopTerminatesWithOnlyUnreferencedCallbacks	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testMicrotaskExecutedImmediatelyAfterCallback	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testMicrotaskExecutionDoesNotKeepReferenceToArgs	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testMicrotaskThrowingStillExecutesNextMicrotask	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testMultipleCallbacksOnSameDescriptor	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testNoMemoryLeak	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testOnErrorFailure	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testOnReadableCallbackUnrefRunResult	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testOnSignalCallback	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testOnSignalCallbackKeepAliveRunResult	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testOnWritable	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testOnWritableCallbackKeepAliveRunResult	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testOptionalCallbackDataPassedOnInvocation	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testReactorRunsUntilNoCallbacksRemain	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testReactorRunsUntilNoCallbacksRemainWhenStartedDeferred	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testRefusedStreamDoesNotSpin	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testRepeatCallbackUnrefRunResult	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testRethrowsFromCallbacks	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testRunExecutesEventsUntilExplicitlyStopped	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testShortTimerDoesNotBlockOtherTimers	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testSignalExecutionOrder	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testStreamDoesntSwallowExceptions	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testStreamParameterOrder	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testStreamWritableIfConnectFails	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testSuccessOnCancelNonexistentCallback	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testSuccessOnDisableNonexistentCallback	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testSuccessOnUnreferenceNonexistentCallback	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testTimerIntervalCountedWhenNotRunning	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testTimerParameterOrder	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testTwoShortRepeatTimersWorkAsExpected	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testUncaughtThrowableInstanceIsRethrownAsIs	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testUnreferencedDeferredCallbackStillExecutes	pending	
+test/Driver/TracingDriverTest.php	TracingDriverTest::testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop	pending	
+test/Driver/UvDriverTest.php	UvDriverTest::testCallbackReferenceInfo	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testCallbackRegistrationAndCancellationInfo	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testCallbackUnrefRerefRunResult	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testCancelAfterStreamIsClosed	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testCancelRemovesCallback	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testCorrectTimeoutIfBlockingBeforeActivate	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testCorrectTimeoutIfBlockingBeforeDelay	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testDeferCallbackUnrefRunResult	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testDeferEnabledInNextTick	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testDelayCallbackUnrefRunResult	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testDisableWithConsecutiveCancel	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testDisabledDeferReenableInSubsequentTick	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testDisablingPreventsSubsequentInvocation	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testEmptyRegularFileIsReadable	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testEnablingAllowsSubsequentInvocation	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testErrorHandlerCapturesUncaughtException	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testEventsNotExecutedInSameTickAsEnabled	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testExceptionOnEnableNonexistentCallback	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testExceptionOnReferenceNonexistentCallback	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testExecutionOrderGuarantees	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testHandle	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testImmediateExecution	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testImmediatelyCallbacksDoNotRecurseInSameTick	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testInitiallyDisabledOnSignalCallback	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testInitiallyDisabledWrite	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testInitiallyDisabledWriteIsTriggeredOnceEnabled	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testInvalidityOnDefer	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testInvalidityOnDelay	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testLargeDelayTimer	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testLargeRepeatTimer	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testLoopAllowsExceptionToBubbleUpDuringStart	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testLoopAllowsExceptionToBubbleUpFromRepeatingAlarmDuringStart	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testLoopDoesNotBlockOnNegativeTimerExpiration	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testLoopException	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testLoopStopPreventsTimerExecution	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testLoopTerminatesWithOnlyUnreferencedCallbacks	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testMicrotaskExecutedImmediatelyAfterCallback	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testMicrotaskExecutionDoesNotKeepReferenceToArgs	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testMicrotaskThrowingStillExecutesNextMicrotask	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testMultipleCallbacksOnSameDescriptor	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testNoMemoryLeak	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testOnErrorFailure	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testOnReadableCallbackUnrefRunResult	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testOnSignalCallback	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testOnSignalCallbackKeepAliveRunResult	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testOnWritable	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testOnWritableCallbackKeepAliveRunResult	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testOptionalCallbackDataPassedOnInvocation	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testReactorRunsUntilNoCallbacksRemain	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testReactorRunsUntilNoCallbacksRemainWhenStartedDeferred	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testRefusedStreamDoesNotSpin	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testRepeatCallbackUnrefRunResult	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testRethrowsFromCallbacks	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testRunExecutesEventsUntilExplicitlyStopped	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testShortTimerDoesNotBlockOtherTimers	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testShortTimersWithASignalWatcher	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testSignalExecutionOrder	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testStreamDoesntSwallowExceptions	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testStreamParameterOrder	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testStreamWritableIfConnectFails	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testSuccessOnCancelNonexistentCallback	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testSuccessOnDisableNonexistentCallback	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testSuccessOnUnreferenceNonexistentCallback	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testSupported	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testTimerIntervalCountedWhenNotRunning	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testTimerParameterOrder	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testTwoShortRepeatTimersWorkAsExpected	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testUncaughtThrowableInstanceIsRethrownAsIs	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testUnreferencedDeferredCallbackStillExecutes	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/Driver/UvDriverTest.php	UvDriverTest::testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
+test/EventLoopTest.php	EventLoopTest::testDeferredCallbackDoesNotRunInsideFiberSuspendedByDestructor	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testDeferredCallbackDoesNotRunInsideResumedFiber	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testDelayWithNegativeDelay	ported	crates/event-loop/tests/event_loop_test.rs::testDelayWithNegativeDelay
+test/EventLoopTest.php	EventLoopTest::testDoubleResumeWithinFiber	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testEventLoopResumptionWithQueueInGarbageCollection	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testEventLoopResumptionWithQueueInGarbageCollectionNested	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testExceptionFromDirectlyResumedFiberIsThrownAfterResumingCallbackReturns	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testExceptionFromResumedFiberLeavesNextMicrotaskToNextRun	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testFiberDestroyedWhileSuspended	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testFiberResumedDirectlyFromCallbackLeavesMicrotasksUntilCallbackReturns	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testFiberResumedDirectlyFromMainLeavesMicrotasksToNextRun	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testFiberReuse	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testGet	n/a: there is no getDriver(); each thread's driver is behind the EventLoop facade	
+test/EventLoopTest.php	EventLoopTest::testOnReadable	ported	crates/event-loop/tests/event_loop_test.rs::testOnReadable
+test/EventLoopTest.php	EventLoopTest::testOnWritable	ported	crates/event-loop/tests/event_loop_test.rs::testOnWritable
+test/EventLoopTest.php	EventLoopTest::testReflection	ported	crates/event-loop/tests/event_loop_test.rs::testReflection
+test/EventLoopTest.php	EventLoopTest::testRepeatWithNegativeInterval	ported	crates/event-loop/tests/event_loop_test.rs::testRepeatWithNegativeInterval
+test/EventLoopTest.php	EventLoopTest::testResumedCallbackFibersDoNotNestInEachOther	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testResumedFibersRunInOrderWithQueuedMicrotasks	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testResumedQueueFibersDoNotNestInEachOther	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testRun	ported	crates/event-loop/tests/event_loop_test.rs::testRun
+test/EventLoopTest.php	EventLoopTest::testRunAfterSuspension	ported	crates/event-loop/tests/event_loop_test.rs::testRunAfterSuspension
+test/EventLoopTest.php	EventLoopTest::testRunInFiber	ported	crates/event-loop/tests/event_loop_test.rs::testRunInFiber
+test/EventLoopTest.php	EventLoopTest::testSuspensionAfterRun	ported	crates/event-loop/tests/event_loop_test.rs::testSuspensionAfterRun
+test/EventLoopTest.php	EventLoopTest::testSuspensionResumptionWithQueueInGarbageCollection	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testSuspensionResumptionWithQueueInGarbageCollectionNested	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testSuspensionThrowingErrorViaInterrupt	ported	crates/event-loop/tests/event_loop_test.rs::testSuspensionThrowingErrorViaInterrupt
+test/EventLoopTest.php	EventLoopTest::testSuspensionThrowingErrorViaInterrupt2	ported	crates/event-loop/tests/event_loop_test.rs::testSuspensionThrowingErrorViaInterrupt2
+test/EventLoopTest.php	EventLoopTest::testSuspensionWithinCallback	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testSuspensionWithinCallbackGarbageCollection	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testSuspensionWithinCallbackGarbageCollectionSuspended	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testSuspensionWithinFiber	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testSuspensionWithinQueue	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testTimerCallbackDoesNotRunInsideDirectlyResumedFiber	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/FiberLocalTest.php	FiberLocalTest::test	n/a: FiberLocal needs PHP fibers	
+test/FiberLocalTest.php	FiberLocalTest::testCallbackFiberClear	n/a: FiberLocal needs PHP fibers	
+test/FiberLocalTest.php	FiberLocalTest::testInitializeThrow	n/a: FiberLocal needs PHP fibers	
+test/FiberLocalTest.php	FiberLocalTest::testInitializeWithNull	n/a: FiberLocal needs PHP fibers	
+test/FiberLocalTest.php	FiberLocalTest::testManualClear	n/a: FiberLocal needs PHP fibers	
+test/FiberLocalTest.php	FiberLocalTest::testMicrotaskAfterSuspension	n/a: FiberLocal needs PHP fibers	
+test/FiberLocalTest.php	FiberLocalTest::testMicrotaskFiberClear	n/a: FiberLocal needs PHP fibers	
