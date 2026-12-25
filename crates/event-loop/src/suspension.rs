@@ -2,7 +2,7 @@
 //!
 //! Upstream: revolt/event-loop src/EventLoop/Suspension.php src/EventLoop/Internal/DriverSuspension.php
 
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 use crate::driver::{self, Interrupt, SuspensionState};
 use crate::error;

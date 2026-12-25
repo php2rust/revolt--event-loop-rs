@@ -19,31 +19,26 @@ they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
 
-An unofficial Rust port of [revolt/event-loop](https://github.com/revoltphp/event-loop) v1.1.0, the PHP event loop: the parts that [symfony/tui](https://github.com/symfony/tui) uses. That is the `EventLoop` facade; defer, delay, repeat, readable, writable and signal callbacks; microtasks; the error handler; and the suspension of `{main}`. The driver is upstream's `StreamSelectDriver` on `poll(2)` (rustix), with signals delivered through signal-hook's self-pipe. The upstream revision is pinned in `parity/packages.tsv`; `parity/classes/` lists every upstream file and whether it is ported yet.
+An unofficial Rust port of [revolt/event-loop](https://github.com/revoltphp/event-loop) v1.1.0, the PHP event loop: the `EventLoop` facade; defer, delay, repeat, readable, writable and signal callbacks; microtasks; the error handler; the suspension of `{main}`; `FiberLocal`; and the tracing driver. The driver is upstream's `StreamSelectDriver` on `poll(2)` (rustix), with signals delivered through signal-hook's self-pipe. The upstream revision is pinned in `parity/packages.tsv`; `parity/classes/` lists every upstream file and whether it is ported yet.
 
-PHP runs each callback in a fiber; Rust has no fibers. A callback runs on the stack of `EventLoop::run()` or `Suspension::suspend()`, and the loop keeps its place between runs as upstream's loop fiber does. So a suspension of `{main}` that a callback resumes returns at the same point. A suspension inside a callback cannot suspend, and the ext-ev, ext-event, ext-uv and io_poll drivers and `FiberLocal` are not ported. The loop is per thread: each thread has its own driver.
+PHP runs each callback in a fiber; Rust has no fibers. A callback runs on the stack of `EventLoop::run()` or `Suspension::suspend()`, and the loop keeps its place between runs as upstream's loop fiber does. So a suspension of `{main}` that a callback resumes returns at the same point. A suspension inside a callback cannot suspend ([issue 4](https://github.com/php2rust/revolt--event-loop-rs/issues/4)). The ext-ev, ext-event, ext-uv and io_poll drivers wrap PHP extensions and are not ported.
 
-## Usage
+## Crate
 
-```rust
-use php_value::Value;
-use revolt_event_loop::EventLoop;
-
-let suspension = EventLoop::get_suspension();
-EventLoop::delay(0.1, move |_id| suspension.resume(Value::from("done")))?;
-assert_eq!(Value::from("done"), suspension.suspend()?);
-```
-
-Callbacks return `Result<(), Thrown>`, which is PHP's "returns or throws". An exception that no error handler takes makes `run()` or `suspend()` return a `Revolt\EventLoop\UncaughtThrowable`, with the exception as its previous one.
+The crate is `php2rs-revolt-event-loop` ([README](crates/event-loop/README.md)).
+The old name `revolt-event-loop` still works: `old-name/` forwards to it.
+[port.md](crates/event-loop/docs/port.md) shows what is ported, with an
+example, and [differences.md](crates/event-loop/docs/differences.md) lists
+every known difference from PHP. Nothing is published on crates.io.
 
 ## Status
 
 | Package | Tests | Ported | n/a | Pending |
 |---|---:|---:|---:|---:|
-| revolt/event-loop | 467 | 80 | 319 | 68 |
-| **Total** | 467 | 80 | 319 | 68 |
+| revolt/event-loop | 467 | 151 | 316 | 0 |
+| **Total** | 467 | 151 | 316 | 0 |
 
-`DriverTest` runs once per driver upstream; its rows are counted under each driver's test class, and only `StreamSelectDriverTest`'s apply here. The pending tests are `TracingDriverTest`'s.
+`DriverTest` runs once per driver upstream; its rows are counted under each driver's test class. `StreamSelectDriverTest`'s and `TracingDriverTest`'s apply here.
 
 ## Checks
 

@@ -1,6 +1,6 @@
 //! Upstream: revolt/event-loop test/Driver/TimerQueueTest.php
 
-use revolt_event_loop::TimerQueue;
+use php2rs_revolt_event_loop::TimerQueue;
 
 /// `\PHP_INT_MAX` passed as a float.
 const PHP_INT_MAX_AS_FLOAT: f64 = 9_223_372_036_854_775_807.0;

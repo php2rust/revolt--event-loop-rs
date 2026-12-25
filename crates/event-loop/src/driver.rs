@@ -17,11 +17,14 @@ use std::time::{Duration, Instant};
 use std::{fmt, mem, thread};
 
 use indexmap::{IndexMap, IndexSet};
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 use crate::callback_type::CallbackType;
+use crate::driver_factory;
 use crate::error::{self, InvalidCallbackError, UNCAUGHT_THROWABLE, UncaughtThrowable};
+use crate::fiber_local::FiberLocal;
 use crate::timer_queue::TimerQueue;
+use crate::tracing_driver::Tracing;
 
 /// What a callback returns: `Ok` when it returns normally, the exception
 /// when it throws.
@@ -181,6 +184,8 @@ pub struct Driver {
     timer_queue: TimerQueue,
     pub(crate) main_suspension: u64,
     pub(crate) suspensions: HashMap<u64, SuspensionState>,
+    /// Upstream's `TracingDriver` around this driver.
+    pub(crate) traces: Option<Tracing>,
     #[cfg(unix)]
     io: unix::Io,
 }
@@ -210,7 +215,7 @@ impl fmt::Debug for Driver {
 }
 
 thread_local! {
-    static DRIVER: RefCell<Driver> = RefCell::new(Driver::new());
+    static DRIVER: RefCell<Driver> = RefCell::new(driver_factory::create());
 }
 
 /// Runs `f` on this thread's driver. Never called while `f` of another
@@ -260,6 +265,7 @@ impl Driver {
             timer_queue: TimerQueue::new(),
             main_suspension: 0,
             suspensions: HashMap::new(),
+            traces: None,
             #[cfg(unix)]
             io: unix::Io::default(),
         }
@@ -587,6 +593,9 @@ impl Driver {
                     let Some(callback) = self.callbacks.shift_remove(&id) else {
                         continue;
                     };
+                    if let Some(traces) = &mut self.traces {
+                        traces.cancelled(&id, None);
+                    }
                     (callback.closure, callback.description, true)
                 }
                 _ => {
@@ -692,6 +701,7 @@ fn callback_fiber() {
             if let Err(exception) = (task.closure)() {
                 error(&task.description, exception);
             }
+            FiberLocal::clear();
             if interrupted() {
                 return;
             }
@@ -712,10 +722,11 @@ fn callback_fiber() {
         } else {
             with(|driver| driver.restore(&id, closure))
         };
-        drop(leftover);
         if let Err(exception) = result {
             error(&description, exception);
         }
+        FiberLocal::clear();
+        drop(leftover);
         if interrupted() {
             return;
         }
@@ -827,15 +838,18 @@ mod unix {
     //! The streams and signals of `StreamSelectDriver`, on `poll(2)` and
     //! signal-hook's self-pipe instead of `stream_select()` and pcntl.
 
+    use std::collections::HashMap;
     use std::io::{self, Read};
     use std::os::fd::{AsFd, AsRawFd, BorrowedFd};
     use std::os::unix::net::UnixStream;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::{LazyLock, Mutex};
 
     use indexmap::{IndexMap, IndexSet};
-    use php_value::Thrown;
+    use php2rs_compatibility_tools::value::Thrown;
     use rustix::event::{self, PollFd, PollFlags, Timespec};
     use rustix::io::Errno;
-    use signal_hook::{SigId, low_level};
+    use signal_hook::{SigId, flag, low_level};
 
     use super::{Callback, CallbackResult, Closure, Kind};
     use crate::error::UnsupportedFeatureException;
@@ -922,10 +936,7 @@ mod unix {
                     if !self.signal_callbacks.contains_key(&signal)
                         && let Some(pipe) = self.signal_pipes.shift_remove(&signal)
                     {
-                        // signal-hook keeps its handler installed: with no
-                        // action left, the signal is ignored instead of
-                        // getting SIG_DFL back.
-                        low_level::unregister(pipe.id);
+                        unregister(signal, &pipe);
                     }
                 }
                 Kind::Defer | Kind::Timer { .. } => {}
@@ -1050,8 +1061,8 @@ mod unix {
     impl Drop for Io {
         /// `StreamSelectDriver::__destruct()`: the signal handlers go.
         fn drop(&mut self) {
-            for (_, pipe) in self.signal_pipes.drain(..) {
-                low_level::unregister(pipe.id);
+            for (signal, pipe) in self.signal_pipes.drain(..) {
+                unregister(signal, &pipe);
             }
         }
     }
@@ -1107,6 +1118,35 @@ mod unix {
             .set_nonblocking(true)
             .map_err(|error| failed(&error))?;
         let id = low_level::pipe::register(signal, writer).map_err(|error| failed(&error))?;
+        default_action(signal, |waiting| waiting + 1);
         Ok(SignalPipe { reader, id })
+    }
+
+    /// `pcntl_signal($signal, \SIG_DFL)`, when no other thread's loop waits
+    /// for the signal.
+    fn unregister(signal: i32, pipe: &SignalPipe) {
+        low_level::unregister(pipe.id);
+        default_action(signal, |waiting| waiting.saturating_sub(1));
+    }
+
+    /// Counts the loops that wait for a signal. signal-hook keeps its handler
+    /// installed, so the handler does the signal's default action itself
+    /// while no loop waits for it.
+    fn default_action(signal: i32, count: impl FnOnce(usize) -> usize) {
+        static WAITING: LazyLock<Mutex<HashMap<i32, (usize, &AtomicBool)>>> =
+            LazyLock::new(Mutex::default);
+        // Nothing panics while the lock is held, so it is never poisoned.
+        let Ok(mut signals) = WAITING.lock() else {
+            return;
+        };
+        let (waiting, enabled) = signals.entry(signal).or_insert_with(|| {
+            // One flag for each signal number, for the whole program.
+            let enabled: &AtomicBool = Box::leak(Box::default());
+            // Fails for a real-time signal, which then stays ignored.
+            let _ = flag::register_conditional_default(signal, enabled);
+            (0, enabled)
+        });
+        *waiting = count(*waiting);
+        enabled.store(*waiting == 0, Ordering::SeqCst);
     }
 }

@@ -5,7 +5,7 @@
 use std::any;
 use std::panic::Location;
 
-use php_value::{PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
 
 /// The class name of [`InvalidCallbackError`].
 pub const INVALID_CALLBACK_ERROR: &str = "Revolt\\EventLoop\\InvalidCallbackError";
@@ -48,6 +48,33 @@ impl InvalidCallbackError {
     fn build(callback_id: &str, code: i64, message: String) -> Thrown {
         Thrown::new(INVALID_CALLBACK_ERROR, message, code)
             .with_property("callbackId", Value::String(PhpString::from(callback_id)))
+    }
+
+    /// `addInfo()`: adds `message` under `key` to the message of an
+    /// `InvalidCallbackError`.
+    pub fn add_info(mut error: Thrown, key: &str, message: &str) -> Thrown {
+        let raw_message = match error.property("rawMessage") {
+            Some(Value::String(raw_message)) => raw_message.clone(),
+            _ => error.message.clone(),
+        };
+        let mut info = match error.property("info") {
+            Some(Value::Array(info)) => info.clone(),
+            _ => PhpArray::new(),
+        };
+        info.insert(key, Value::from(message));
+        let mut text = raw_message.as_bytes().to_vec();
+        for (key, message) in info.iter() {
+            text.extend_from_slice(b"\r\n\r\n");
+            for part in [Value::from(key.clone()), Value::from(": "), message.clone()] {
+                if let Value::String(part) = part {
+                    text.extend_from_slice(part.as_bytes());
+                }
+            }
+        }
+        error.message = PhpString::from(text);
+        error
+            .with_property("rawMessage", Value::String(raw_message))
+            .with_property("info", Value::Array(info))
     }
 
     /// `getCallbackId()` of an `InvalidCallbackError`.

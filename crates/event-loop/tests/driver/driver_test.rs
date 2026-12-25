@@ -1,7 +1,7 @@
-//! Upstream: revolt/event-loop test/Driver/DriverTest.php test/Driver/StreamSelectDriverTest.php
+//! Upstream: revolt/event-loop test/Driver/DriverTest.php test/Driver/StreamSelectDriverTest.php test/Driver/TracingDriverTest.php
 //!
-//! `DriverTest` runs once per driver; its rows are `StreamSelectDriverTest`'s,
-//! the driver this port has. Each test thread starts with its own driver,
+//! `DriverTest` runs once per driver: here `StreamSelectDriver`, and
+//! `TracingDriver` around it. Each test thread starts with its own driver,
 //! as `setUp()` makes one per test.
 
 use std::cell::{Cell, RefCell};
@@ -10,13 +10,14 @@ use std::io::{self, Write};
 use std::net::{Ipv4Addr, SocketAddrV4, TcpStream};
 use std::os::fd::{AsFd, AsRawFd};
 use std::os::unix::net::UnixStream;
+use std::os::unix::process::ExitStatusExt;
 use std::process::{self, Command};
 use std::time::{Duration, Instant};
 use std::{env, thread};
 
-use revolt_event_loop::{
-    CallbackResult, EventLoop, INVALID_CALLBACK_ERROR, InvalidCallbackError, UNCAUGHT_THROWABLE,
-    UncaughtThrowable,
+use php2rs_revolt_event_loop::{
+    CallbackResult, Driver, EventLoop, INVALID_CALLBACK_ERROR, InvalidCallbackError, TracingDriver,
+    UNCAUGHT_THROWABLE, UncaughtThrowable,
 };
 use rstest::rstest;
 use rustix::net::{self as net, AddressFamily, SocketFlags, SocketType};
@@ -37,6 +38,24 @@ const fn noop(_: &str) -> CallbackResult {
 /// `createSocketPair()`.
 fn socket_pair() -> (UnixStream, UnixStream) {
     UnixStream::pair().unwrap()
+}
+
+/// The driver classes of `getFactory()`.
+#[derive(Clone, Copy, Debug)]
+enum DriverClass {
+    StreamSelect,
+    Tracing,
+}
+
+impl DriverClass {
+    /// `setUp()`.
+    fn set_up(self) {
+        match self {
+            Self::StreamSelect => EventLoop::set_driver(Driver::new()),
+            Self::Tracing => EventLoop::set_driver(TracingDriver::new(Driver::new())),
+        }
+        .unwrap();
+    }
 }
 
 /// The registration methods of `provideRegistrationArgs()`.
@@ -75,8 +94,11 @@ fn cpu_time() -> f64 {
     time.tv_sec as f64 + time.tv_nsec as f64 / 1e9
 }
 
-#[test]
-fn testRefusedStreamDoesNotSpin() {
+#[rstest]
+fn testRefusedStreamDoesNotSpin(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     // PHP flags /dev/null as seekable on Linux, while /dev/urandom isn't, and epoll refuses both
     let stream = File::open("/dev/urandom").unwrap();
     let before = cpu_time();
@@ -97,9 +119,12 @@ fn testRefusedStreamDoesNotSpin() {
     assert!(cpu_time() - before < 0.05);
 }
 
-#[test]
-fn testEmptyRegularFileIsReadable() {
-    let path = env::temp_dir().join(format!("revolt-empty-{}", process::id()));
+#[rstest]
+fn testEmptyRegularFileIsReadable(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
+    let path = env::temp_dir().join(format!("revolt-empty-{}-{driver:?}", process::id()));
     let file = File::create(&path).unwrap();
     let invoked = shared(Cell::new(false));
     EventLoop::on_readable(file, |callback_id, _| {
@@ -119,8 +144,11 @@ fn testEmptyRegularFileIsReadable() {
     assert!(invoked.get());
 }
 
-#[test]
-fn testCorrectTimeoutIfBlockingBeforeActivate() {
+#[rstest]
+fn testCorrectTimeoutIfBlockingBeforeActivate(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let start_time = shared(Cell::new(None::<Instant>));
     let invoked = shared(Cell::new(None::<Instant>));
     start(|| {
@@ -143,8 +171,11 @@ fn testCorrectTimeoutIfBlockingBeforeActivate() {
     assert!(elapsed.as_secs_f64() < 1.25);
 }
 
-#[test]
-fn testCorrectTimeoutIfBlockingBeforeDelay() {
+#[rstest]
+fn testCorrectTimeoutIfBlockingBeforeDelay(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let start_time = shared(Cell::new(None::<Instant>));
     let invoked = shared(Cell::new(None::<Instant>));
     start(|| {
@@ -163,8 +194,11 @@ fn testCorrectTimeoutIfBlockingBeforeDelay() {
     assert!(elapsed.as_secs_f64() < 1.75);
 }
 
-#[test]
-fn testLoopTerminatesWithOnlyUnreferencedCallbacks() {
+#[rstest]
+fn testLoopTerminatesWithOnlyUnreferencedCallbacks(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let end = shared(Cell::new(false));
     start(|| {
         EventLoop::unreference(&EventLoop::on_readable(io::stdin(), |_, _| Ok(())));
@@ -179,8 +213,11 @@ fn testLoopTerminatesWithOnlyUnreferencedCallbacks() {
     assert!(end.get());
 }
 
-#[test]
-fn testCallbackUnrefRerefRunResult() {
+#[rstest]
+fn testCallbackUnrefRerefRunResult(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     start(|| {
         let callback_id = EventLoop::defer(|_| {
@@ -195,8 +232,11 @@ fn testCallbackUnrefRerefRunResult() {
     assert!(invoked.get());
 }
 
-#[test]
-fn testDeferCallbackUnrefRunResult() {
+#[rstest]
+fn testDeferCallbackUnrefRunResult(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     start(|| {
         let callback_id = EventLoop::defer(|_| {
@@ -209,8 +249,11 @@ fn testDeferCallbackUnrefRunResult() {
     assert!(!invoked.get());
 }
 
-#[test]
-fn testDelayCallbackUnrefRunResult() {
+#[rstest]
+fn testDelayCallbackUnrefRunResult(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     start(|| {
         let callback_id = EventLoop::delay(2.0, |_| {
@@ -225,8 +268,11 @@ fn testDelayCallbackUnrefRunResult() {
     assert!(!invoked.get());
 }
 
-#[test]
-fn testRepeatCallbackUnrefRunResult() {
+#[rstest]
+fn testRepeatCallbackUnrefRunResult(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     start(|| {
         let callback_id = EventLoop::repeat(2.0, |_| {
@@ -240,8 +286,11 @@ fn testRepeatCallbackUnrefRunResult() {
     assert!(!invoked.get());
 }
 
-#[test]
-fn testOnReadableCallbackUnrefRunResult() {
+#[rstest]
+fn testOnReadableCallbackUnrefRunResult(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     start(|| {
         let callback_id = EventLoop::on_readable(io::stdin(), |_, _| {
@@ -254,8 +303,11 @@ fn testOnReadableCallbackUnrefRunResult() {
     assert!(!invoked.get());
 }
 
-#[test]
-fn testOnWritableCallbackKeepAliveRunResult() {
+#[rstest]
+fn testOnWritableCallbackKeepAliveRunResult(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     start(|| {
         let callback_id = EventLoop::on_writable(io::stdout(), |_, _| {
@@ -268,8 +320,11 @@ fn testOnWritableCallbackKeepAliveRunResult() {
     assert!(!invoked.get());
 }
 
-#[test]
-fn testOnSignalCallbackKeepAliveRunResult() {
+#[rstest]
+fn testOnSignalCallbackKeepAliveRunResult(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let _signals = signals();
     let invoked = shared(Cell::new(false));
     let callback_id = shared(RefCell::new(String::new()));
@@ -289,8 +344,11 @@ fn testOnSignalCallbackKeepAliveRunResult() {
     EventLoop::cancel(&callback_id.borrow());
 }
 
-#[test]
-fn testUnreferencedDeferredCallbackStillExecutes() {
+#[rstest]
+fn testUnreferencedDeferredCallbackStillExecutes(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     start(|| {
         let callback_id = EventLoop::defer(|_| {
@@ -305,8 +363,11 @@ fn testUnreferencedDeferredCallbackStillExecutes() {
     assert!(invoked.get());
 }
 
-#[test]
-fn testLoopDoesNotBlockOnNegativeTimerExpiration() {
+#[rstest]
+fn testLoopDoesNotBlockOnNegativeTimerExpiration(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     start(|| {
         EventLoop::delay(0.001, |_| {
@@ -320,8 +381,11 @@ fn testLoopDoesNotBlockOnNegativeTimerExpiration() {
     assert!(invoked.get());
 }
 
-#[test]
-fn testDisabledDeferReenableInSubsequentTick() {
+#[rstest]
+fn testDisabledDeferReenableInSubsequentTick(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     start(|| {
         let callback_id = EventLoop::defer(|_| {
             echo(3);
@@ -346,7 +410,11 @@ fn testDisabledDeferReenableInSubsequentTick() {
 #[case::onWritable(Registration::OnWritable)]
 #[case::onReadable(Registration::OnReadable)]
 #[case::onSignal(Registration::OnSignal)]
-fn testDisableWithConsecutiveCancel(#[case] registration: Registration) {
+fn testDisableWithConsecutiveCancel(
+    #[case] registration: Registration,
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let _signals = signals();
     let invoked = shared(Cell::new(false));
     start(|| {
@@ -370,7 +438,11 @@ fn testDisableWithConsecutiveCancel(#[case] registration: Registration) {
 #[case::onWritable(Registration::OnWritable)]
 #[case::onReadable(Registration::OnReadable)]
 #[case::onSignal(Registration::OnSignal)]
-fn testCallbackReferenceInfo(#[case] registration: Registration) {
+fn testCallbackReferenceInfo(
+    #[case] registration: Registration,
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let _signals = signals();
     // being referenced is the default
     let callback_id1 = registration.register();
@@ -423,7 +495,11 @@ fn testCallbackReferenceInfo(#[case] registration: Registration) {
 #[case::onWritable(Registration::OnWritable)]
 #[case::onReadable(Registration::OnReadable)]
 #[case::onSignal(Registration::OnSignal)]
-fn testCallbackRegistrationAndCancellationInfo(#[case] registration: Registration) {
+fn testCallbackRegistrationAndCancellationInfo(
+    #[case] registration: Registration,
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let _signals = signals();
     let callback_id = registration.register();
     // invoke enable() on active callback to ensure it has no side effects
@@ -461,9 +537,11 @@ fn order_stream(args: &[u8]) -> impl FnMut(&str, &io::Stdout) -> CallbackResult 
 
 /// The first number of each tuple indicates the tick in which the callback is supposed to execute,
 /// the second digit indicates the order within the tick.
-#[test]
-#[expect(clippy::similar_names, reason = "upstream's variable names")]
-fn testExecutionOrderGuarantees() {
+#[rstest]
+fn testExecutionOrderGuarantees(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let stdout = io::stdout;
     start(|| {
         // Wrap in extra defer, so driver creation time doesn't count for timers, as timers are driver creation
@@ -571,8 +649,11 @@ fn signal_order(i: &'static str) -> impl FnMut(&str, i32) -> CallbackResult + 's
     }
 }
 
-#[test]
-fn testSignalExecutionOrder() {
+#[rstest]
+fn testSignalExecutionOrder(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let _signals = signals();
     start(|| {
         EventLoop::defer(|callback_id| {
@@ -613,8 +694,11 @@ fn testSignalExecutionOrder() {
     assert_eq!("122222", output());
 }
 
-#[test]
-fn testExceptionOnEnableNonexistentCallback() {
+#[rstest]
+fn testExceptionOnEnableNonexistentCallback(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let error = EventLoop::enable("nonexistent").unwrap_err();
     assert_eq!(INVALID_CALLBACK_ERROR, error.class);
     assert_eq!(
@@ -623,18 +707,27 @@ fn testExceptionOnEnableNonexistentCallback() {
     );
 }
 
-#[test]
-fn testSuccessOnDisableNonexistentCallback() {
+#[rstest]
+fn testSuccessOnDisableNonexistentCallback(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     EventLoop::disable("nonexistent");
 }
 
-#[test]
-fn testSuccessOnCancelNonexistentCallback() {
+#[rstest]
+fn testSuccessOnCancelNonexistentCallback(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     EventLoop::cancel("nonexistent");
 }
 
-#[test]
-fn testExceptionOnReferenceNonexistentCallback() {
+#[rstest]
+fn testExceptionOnReferenceNonexistentCallback(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let error = EventLoop::reference("nonexistent").unwrap_err();
     assert_eq!(INVALID_CALLBACK_ERROR, error.class);
     assert_eq!(
@@ -643,13 +736,19 @@ fn testExceptionOnReferenceNonexistentCallback() {
     );
 }
 
-#[test]
-fn testSuccessOnUnreferenceNonexistentCallback() {
+#[rstest]
+fn testSuccessOnUnreferenceNonexistentCallback(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     EventLoop::unreference("nonexistent");
 }
 
-#[test]
-fn testInvalidityOnDefer() {
+#[rstest]
+fn testInvalidityOnDefer(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let error = start(|| {
         EventLoop::defer(|callback_id| EventLoop::enable(callback_id).map(drop));
     })
@@ -658,8 +757,11 @@ fn testInvalidityOnDefer() {
     assert_eq!(INVALID_CALLBACK_ERROR, previous(&error).class);
 }
 
-#[test]
-fn testInvalidityOnDelay() {
+#[rstest]
+fn testInvalidityOnDelay(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let error = start(|| {
         EventLoop::delay(0.0, |callback_id| EventLoop::enable(callback_id).map(drop)).unwrap();
     })
@@ -680,8 +782,11 @@ fn never_invoked() -> Vec<String> {
     ]
 }
 
-#[test]
-fn testEventsNotExecutedInSameTickAsEnabled() {
+#[rstest]
+fn testEventsNotExecutedInSameTickAsEnabled(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     start(|| {
         EventLoop::defer(|_| {
             let callbacks = shared(RefCell::new(Vec::<String>::new()));
@@ -722,8 +827,11 @@ fn testEventsNotExecutedInSameTickAsEnabled() {
     .unwrap();
 }
 
-#[test]
-fn testEnablingAllowsSubsequentInvocation() {
+#[rstest]
+fn testEnablingAllowsSubsequentInvocation(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let increment = shared(Cell::new(0));
     let callback_id = EventLoop::defer(|_| {
         increment.set(increment.get() + 1);
@@ -747,8 +855,11 @@ fn testEnablingAllowsSubsequentInvocation() {
     assert_eq!(1, increment.get());
 }
 
-#[test]
-fn testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop() {
+#[rstest]
+fn testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let increment = shared(Cell::new(0));
     start(|| {
         EventLoop::defer(|_| {
@@ -771,8 +882,11 @@ fn testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop() {
     assert_eq!(1, increment.get());
 }
 
-#[test]
-fn testTimerParameterOrder() {
+#[rstest]
+fn testTimerParameterOrder(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let counter = shared(Cell::new(0));
     let count = || {
         counter.set(counter.get() + 1);
@@ -803,8 +917,11 @@ fn testTimerParameterOrder() {
     .unwrap();
 }
 
-#[test]
-fn testStreamParameterOrder() {
+#[rstest]
+fn testStreamParameterOrder(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(0));
     start(|| {
         EventLoop::on_writable(io::stdout(), |callback_id, stream| {
@@ -819,8 +936,11 @@ fn testStreamParameterOrder() {
     assert_eq!(1, invoked.get());
 }
 
-#[test]
-fn testDisablingPreventsSubsequentInvocation() {
+#[rstest]
+fn testDisablingPreventsSubsequentInvocation(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let increment = shared(Cell::new(0));
     start(|| {
         let callback_id = EventLoop::defer(|_| {
@@ -838,8 +958,11 @@ fn testDisablingPreventsSubsequentInvocation() {
     .unwrap();
 }
 
-#[test]
-fn testImmediateExecution() {
+#[rstest]
+fn testImmediateExecution(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let increment = shared(Cell::new(0));
     start(|| {
         EventLoop::defer(|_| {
@@ -855,8 +978,11 @@ fn testImmediateExecution() {
     assert_eq!(1, increment.get());
 }
 
-#[test]
-fn testImmediatelyCallbacksDoNotRecurseInSameTick() {
+#[rstest]
+fn testImmediatelyCallbacksDoNotRecurseInSameTick(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let increment = shared(Cell::new(0));
     start(|| {
         EventLoop::defer(|_| {
@@ -876,8 +1002,11 @@ fn testImmediatelyCallbacksDoNotRecurseInSameTick() {
     assert_eq!(1, increment.get());
 }
 
-#[test]
-fn testRunExecutesEventsUntilExplicitlyStopped() {
+#[rstest]
+fn testRunExecutesEventsUntilExplicitlyStopped(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let increment = shared(Cell::new(0));
     start(|| {
         EventLoop::repeat(0.005, |callback_id| {
@@ -893,8 +1022,11 @@ fn testRunExecutesEventsUntilExplicitlyStopped() {
     assert_eq!(10, increment.get());
 }
 
-#[test]
-fn testLoopAllowsExceptionToBubbleUpDuringStart() {
+#[rstest]
+fn testLoopAllowsExceptionToBubbleUpDuringStart(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let error = start(|| {
         EventLoop::defer(|_| Err(exception("Exception", "loop error")));
     })
@@ -902,8 +1034,11 @@ fn testLoopAllowsExceptionToBubbleUpDuringStart() {
     assert_eq!(&exception("Exception", "loop error"), previous(&error));
 }
 
-#[test]
-fn testLoopAllowsExceptionToBubbleUpFromRepeatingAlarmDuringStart() {
+#[rstest]
+fn testLoopAllowsExceptionToBubbleUpFromRepeatingAlarmDuringStart(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let error = start(|| {
         EventLoop::repeat(0.001, |_| Err(exception("RuntimeException", "test"))).unwrap();
     })
@@ -911,8 +1046,11 @@ fn testLoopAllowsExceptionToBubbleUpFromRepeatingAlarmDuringStart() {
     assert_eq!(&exception("RuntimeException", "test"), previous(&error));
 }
 
-#[test]
-fn testErrorHandlerCapturesUncaughtException() {
+#[rstest]
+fn testErrorHandlerCapturesUncaughtException(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let msg = shared(RefCell::new(String::new()));
     EventLoop::set_error_handler(|_| Ok(()));
     let old_error_handler = EventLoop::get_error_handler();
@@ -929,8 +1067,11 @@ fn testErrorHandlerCapturesUncaughtException() {
     assert_eq!("loop error", *msg.borrow());
 }
 
-#[test]
-fn testOnErrorFailure() {
+#[rstest]
+fn testOnErrorFailure(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     EventLoop::set_error_handler(|_| Err(exception("Exception", "errorception")));
     let error = start(|| {
         EventLoop::delay(0.005, |_| Err(exception("Exception", "error"))).unwrap();
@@ -939,8 +1080,11 @@ fn testOnErrorFailure() {
     assert_eq!(&exception("Exception", "errorception"), previous(&error));
 }
 
-#[test]
-fn testLoopException() {
+#[rstest]
+fn testLoopException(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let error = start(|| {
         EventLoop::defer(|_| {
             // force next tick, outside of primary startup tick
@@ -960,8 +1104,11 @@ fn testLoopException() {
     assert_eq!(&exception("RuntimeException", "test"), previous(&error));
 }
 
-#[test]
-fn testUncaughtThrowableInstanceIsRethrownAsIs() {
+#[rstest]
+fn testUncaughtThrowableInstanceIsRethrownAsIs(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let error = UncaughtThrowable::throwing_callback("{closure}", exception("Error", "Test error"));
     let thrown = error.clone();
     EventLoop::queue(move || Err(thrown));
@@ -969,8 +1116,11 @@ fn testUncaughtThrowableInstanceIsRethrownAsIs() {
     assert_eq!(error, caught);
 }
 
-#[test]
-fn testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler() {
+#[rstest]
+fn testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let error =
         UncaughtThrowable::throwing_error_handler("{closure}", exception("Error", "Test error"));
     let thrown = error.clone();
@@ -980,8 +1130,11 @@ fn testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler() {
     assert_eq!(error, caught);
 }
 
-#[test]
-fn testOnSignalCallback() {
+#[rstest]
+fn testOnSignalCallback(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let _signals = signals();
     start(|| {
         EventLoop::delay(0.001, |_| {
@@ -1000,8 +1153,11 @@ fn testOnSignalCallback() {
     assert_eq!("caught SIGUSR1", output());
 }
 
-#[test]
-fn testInitiallyDisabledOnSignalCallback() {
+#[rstest]
+fn testInitiallyDisabledOnSignalCallback(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let _signals = signals();
     start(|| {
         let stop = EventLoop::delay(0.1, |_| {
@@ -1032,8 +1188,11 @@ fn testInitiallyDisabledOnSignalCallback() {
     assert_eq!("caught SIGUSR1", output());
 }
 
-#[test]
-fn testCancelRemovesCallback() {
+#[rstest]
+fn testCancelRemovesCallback(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     start(|| {
         let callback_id =
@@ -1053,8 +1212,9 @@ fn testCancelRemovesCallback() {
     assert!(invoked.get());
 }
 
-#[test]
-fn testOnWritable() {
+#[rstest]
+fn testOnWritable(#[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass) {
+    driver.set_up();
     let flag = shared(Cell::new(false));
     start(|| {
         EventLoop::on_writable(io::stdout(), |_, _| {
@@ -1072,8 +1232,11 @@ fn testOnWritable() {
     assert!(flag.get());
 }
 
-#[test]
-fn testInitiallyDisabledWrite() {
+#[rstest]
+fn testInitiallyDisabledWrite(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let increment = shared(Cell::new(0));
     start(|| {
         let callback_id = EventLoop::on_writable(io::stdout(), |_, _| {
@@ -1091,8 +1254,11 @@ fn testInitiallyDisabledWrite() {
     assert_eq!(0, increment.get());
 }
 
-#[test]
-fn testInitiallyDisabledWriteIsTriggeredOnceEnabled() {
+#[rstest]
+fn testInitiallyDisabledWriteIsTriggeredOnceEnabled(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     start(|| {
         let callback_id = EventLoop::on_writable(io::stdout(), |_, _| {
             echo(2);
@@ -1110,8 +1276,11 @@ fn testInitiallyDisabledWriteIsTriggeredOnceEnabled() {
     assert_eq!("12", output());
 }
 
-#[test]
-fn testStreamDoesntSwallowExceptions() {
+#[rstest]
+fn testStreamDoesntSwallowExceptions(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let error = start(|| {
         EventLoop::on_writable(io::stdout(), |_, _| Err(exception("RuntimeException", "")));
         EventLoop::delay(0.005, |_| {
@@ -1124,8 +1293,11 @@ fn testStreamDoesntSwallowExceptions() {
     assert_eq!("RuntimeException", previous(&error).class);
 }
 
-#[test]
-fn testReactorRunsUntilNoCallbacksRemain() {
+#[rstest]
+fn testReactorRunsUntilNoCallbacksRemain(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let var1 = shared(Cell::new(0));
     let var2 = shared(Cell::new(0));
     start(|| {
@@ -1150,8 +1322,11 @@ fn testReactorRunsUntilNoCallbacksRemain() {
     assert_eq!(4, var2.get());
 }
 
-#[test]
-fn testReactorRunsUntilNoCallbacksRemainWhenStartedDeferred() {
+#[rstest]
+fn testReactorRunsUntilNoCallbacksRemainWhenStartedDeferred(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let var1 = shared(Cell::new(0));
     let var2 = shared(Cell::new(0));
     start(|| {
@@ -1178,8 +1353,11 @@ fn testReactorRunsUntilNoCallbacksRemainWhenStartedDeferred() {
     assert_eq!(4, var2.get());
 }
 
-#[test]
-fn testOptionalCallbackDataPassedOnInvocation() {
+#[rstest]
+fn testOptionalCallbackDataPassedOnInvocation(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let callback_data = shared(RefCell::new(Vec::new()));
     start(|| {
         EventLoop::defer(|_| {
@@ -1209,8 +1387,11 @@ fn testOptionalCallbackDataPassedOnInvocation() {
     }
 }
 
-#[test]
-fn testLoopStopPreventsTimerExecution() {
+#[rstest]
+fn testLoopStopPreventsTimerExecution(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let t = Instant::now();
     start(|| {
         EventLoop::defer(|_| {
@@ -1226,8 +1407,11 @@ fn testLoopStopPreventsTimerExecution() {
     assert!(t.elapsed() < Duration::from_millis(100));
 }
 
-#[test]
-fn testDeferEnabledInNextTick() {
+#[rstest]
+fn testDeferEnabledInNextTick(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let tick = || {
         EventLoop::defer(|_| {
             EventLoop::stop();
@@ -1249,8 +1433,11 @@ fn testDeferEnabledInNextTick() {
     assert_eq!(4, invoked.get());
 }
 
-#[test]
-fn testMicrotaskExecutedImmediatelyAfterCallback() {
+#[rstest]
+fn testMicrotaskExecutedImmediatelyAfterCallback(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     EventLoop::queue(|| {
         echo(1);
         Ok(())
@@ -1298,8 +1485,11 @@ impl Drop for PrintsOnDrop {
     }
 }
 
-#[test]
-fn testMicrotaskExecutionDoesNotKeepReferenceToArgs() {
+#[rstest]
+fn testMicrotaskExecutionDoesNotKeepReferenceToArgs(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let object = PrintsOnDrop;
     EventLoop::queue(move || {
         echo(1);
@@ -1311,8 +1501,11 @@ fn testMicrotaskExecutionDoesNotKeepReferenceToArgs() {
     assert_eq!("123", output());
 }
 
-#[test]
-fn testMicrotaskThrowingStillExecutesNextMicrotask() {
+#[rstest]
+fn testMicrotaskThrowingStillExecutesNextMicrotask(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let thrown = exception("Exception", "");
     let invoked = shared(Cell::new(false));
     let error = start(|| {
@@ -1329,8 +1522,11 @@ fn testMicrotaskThrowingStillExecutesNextMicrotask() {
     assert!(invoked.get());
 }
 
-#[test]
-fn testRethrowsFromCallbacks() {
+#[rstest]
+fn testRethrowsFromCallbacks(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let _signals = signals();
     let rethrow = |callback_id: &str| -> CallbackResult {
         EventLoop::cancel(callback_id);
@@ -1377,8 +1573,11 @@ fn testRethrowsFromCallbacks() {
     }
 }
 
-#[test]
-fn testMultipleCallbacksOnSameDescriptor() {
+#[rstest]
+fn testMultipleCallbacksOnSameDescriptor(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let (sockets0, mut sockets1) = socket_pair();
     sockets1.write_all(b"testing").unwrap();
     let socket = shared(sockets0);
@@ -1418,8 +1617,11 @@ fn testMultipleCallbacksOnSameDescriptor() {
     assert_eq!(2323, invoked.get());
 }
 
-#[test]
-fn testStreamWritableIfConnectFails() {
+#[rstest]
+fn testStreamWritableIfConnectFails(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let address = SocketAddrV4::new(Ipv4Addr::LOCALHOST, 1);
     // first verify the operating system actually refuses the connection and no firewall is in place
     let refused = TcpStream::connect_timeout(&address.into(), Duration::from_secs(10));
@@ -1454,8 +1656,11 @@ fn testStreamWritableIfConnectFails() {
     assert_eq!(1, called.get());
 }
 
-#[test]
-fn testTimerIntervalCountedWhenNotRunning() {
+#[rstest]
+fn testTimerIntervalCountedWhenNotRunning(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let start_time = shared(Cell::new(None::<Instant>));
     EventLoop::delay(1.0, |_| {
         assert!(start_time.get().unwrap().elapsed() < Duration::from_millis(500));
@@ -1468,8 +1673,11 @@ fn testTimerIntervalCountedWhenNotRunning() {
     EventLoop::run().unwrap();
 }
 
-#[test]
-fn testShortTimerDoesNotBlockOtherTimers() {
+#[rstest]
+fn testShortTimerDoesNotBlockOtherTimers(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let i = shared(Cell::new(0));
     EventLoop::repeat(0.0, |_| {
         i.set(i.get() + 1);
@@ -1486,8 +1694,11 @@ fn testShortTimerDoesNotBlockOtherTimers() {
     EventLoop::run().unwrap();
 }
 
-#[test]
-fn testTwoShortRepeatTimersWorkAsExpected() {
+#[rstest]
+fn testTwoShortRepeatTimersWorkAsExpected(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let j = shared(Cell::new(0_i32));
     let k = shared(Cell::new(0_i32));
     for counter in [j, k] {
@@ -1507,8 +1718,11 @@ fn testTwoShortRepeatTimersWorkAsExpected() {
     assert_ne!(0, j.get());
 }
 
-#[test]
-fn testLargeDelayTimer() {
+#[rstest]
+fn testLargeDelayTimer(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     EventLoop::delay(PHP_INT_MAX_AS_FLOAT, |_| {
         invoked.set(true);
@@ -1524,8 +1738,11 @@ fn testLargeDelayTimer() {
     assert!(!invoked.get());
 }
 
-#[test]
-fn testLargeRepeatTimer() {
+#[rstest]
+fn testLargeRepeatTimer(
+    #[values(DriverClass::StreamSelect, DriverClass::Tracing)] driver: DriverClass,
+) {
+    driver.set_up();
     let invoked = shared(Cell::new(false));
     EventLoop::repeat(PHP_INT_MAX_AS_FLOAT, |_| {
         invoked.set(true);
@@ -1603,4 +1820,39 @@ fn testSignalDuringStreamSelectIgnored() {
     })
     .unwrap();
     EventLoop::cancel(&signal_callback_id.borrow());
+}
+
+/// `pcntl_signal($signal, \SIG_DFL)` of `StreamSelectDriver::deactivate()`:
+/// the signal ends the program again. The test runs itself again for this.
+/// Not an upstream test.
+#[test]
+fn a_signal_has_its_default_action_after_the_last_callback() {
+    const CHILD: &str = "REVOLT_TEST_RAISE";
+    if env::var_os(CHILD).is_some() {
+        let ids = [(); 2].map(|()| EventLoop::on_signal(SIGUSR1, |_, _| Ok(())).unwrap());
+        EventLoop::defer(move |_| {
+            EventLoop::cancel(&ids[0]);
+            kill(SIGUSR1);
+            println!("still running");
+            EventLoop::cancel(&ids[1]);
+            kill(SIGUSR1);
+            println!("must not be reached");
+            Ok(())
+        });
+        EventLoop::run().unwrap();
+        return;
+    }
+    let output = Command::new(env::current_exe().unwrap())
+        .args([
+            "--exact",
+            "--nocapture",
+            "driver::driver_test::a_signal_has_its_default_action_after_the_last_callback",
+        ])
+        .env(CHILD, "1")
+        .output()
+        .unwrap();
+    assert_eq!(Some(SIGUSR1), output.status.signal());
+    let text = String::from_utf8(output.stdout).unwrap();
+    assert!(text.contains("still running"), "{text}");
+    assert!(!text.contains("must not be reached"), "{text}");
 }

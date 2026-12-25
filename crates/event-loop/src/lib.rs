@@ -1,5 +1,5 @@
 //! Rust port of [revolt/event-loop](https://github.com/revoltphp/event-loop),
-//! the parts that symfony/tui uses.
+//! for one thread and without fibers.
 //!
 //! Upstream: none
 //!
@@ -18,10 +18,13 @@
 
 mod callback_type;
 mod driver;
+mod driver_factory;
 mod error;
 mod event_loop;
+mod fiber_local;
 mod suspension;
 mod timer_queue;
+mod tracing_driver;
 
 pub use callback_type::CallbackType;
 pub use driver::{CallbackResult, Driver};
@@ -31,6 +34,8 @@ pub use error::{
     describe_closure,
 };
 pub use event_loop::EventLoop;
+pub use fiber_local::FiberLocal;
 pub use suspension::Suspension;
 #[doc(hidden)]
 pub use timer_queue::TimerQueue;
+pub use tracing_driver::TracingDriver;
