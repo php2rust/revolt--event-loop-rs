@@ -1,30 +1,33 @@
 //! The static facade of the event loop.
 //!
-//! Upstream: revolt/event-loop src/EventLoop.php src/EventLoop/DriverFactory.php
+//! Upstream: revolt/event-loop src/EventLoop.php
 
 use std::mem;
 #[cfg(unix)]
 use std::os::fd::AsFd;
 use std::panic::Location;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::callback_type::CallbackType;
 use crate::driver::{self, CallbackResult, Closure, Driver, ErrorHandler, Interrupt, Kind};
 use crate::error::{self, describe_closure};
 use crate::suspension::Suspension;
+use crate::tracing_driver::Tracing;
 
 /// `Revolt\EventLoop`: the event loop of the current thread.
 ///
 /// Every thread has its own driver, made on first use (upstream's
 /// `DriverFactory` picks `StreamSelectDriver` without extensions; this port
-/// has that one driver).
+/// has that one driver, which [`TracingDriver`](crate::TracingDriver) can
+/// wrap).
 #[derive(Debug)]
 pub struct EventLoop;
 
 impl EventLoop {
     /// `setDriver()`: replaces this thread's driver.
-    pub fn set_driver(driver: Driver) -> Result<(), Thrown> {
+    pub fn set_driver(driver: impl Into<Driver>) -> Result<(), Thrown> {
+        let driver = driver.into();
         let previous = driver::with(|current| {
             if current.is_running() {
                 return Err(error::error(
@@ -40,16 +43,20 @@ impl EventLoop {
     /// `queue()`: runs `closure` as a microtask, before the next callback.
     #[track_caller]
     pub fn queue<F: FnOnce() -> CallbackResult + 'static>(closure: F) {
-        let description = describe_closure::<F>(Location::caller());
+        let location = Location::caller();
+        let description = describe_closure::<F>(location);
         driver::with(|driver| driver.queue(Box::new(closure), description));
     }
 
     /// `defer()`: runs `closure` in the next tick.
     #[track_caller]
     pub fn defer<F: FnMut(&str) -> CallbackResult + 'static>(closure: F) -> String {
-        let description = describe_closure::<F>(Location::caller());
+        let location = Location::caller();
+        let description = describe_closure::<F>(location);
         driver::with(|driver| {
-            driver.add(Kind::Defer, Closure::Plain(Box::new(closure)), description)
+            let id = driver.add(Kind::Defer, Closure::Plain(Box::new(closure)), description);
+            Self::created(driver, &id, "defer", location);
+            id
         })
     }
 
@@ -59,8 +66,13 @@ impl EventLoop {
         delay: f64,
         closure: F,
     ) -> Result<String, Thrown> {
-        let description = describe_closure::<F>(Location::caller());
-        driver::with(|driver| driver.timer(delay, false, Box::new(closure), description))
+        let location = Location::caller();
+        let description = describe_closure::<F>(location);
+        driver::with(|driver| {
+            let id = driver.timer(delay, false, Box::new(closure), description)?;
+            Self::created(driver, &id, "delay", location);
+            Ok(id)
+        })
     }
 
     /// `repeat()`: runs `closure` every `interval` seconds.
@@ -69,8 +81,13 @@ impl EventLoop {
         interval: f64,
         closure: F,
     ) -> Result<String, Thrown> {
-        let description = describe_closure::<F>(Location::caller());
-        driver::with(|driver| driver.timer(interval, true, Box::new(closure), description))
+        let location = Location::caller();
+        let description = describe_closure::<F>(location);
+        driver::with(|driver| {
+            let id = driver.timer(interval, true, Box::new(closure), description)?;
+            Self::created(driver, &id, "repeat", location);
+            Ok(id)
+        })
     }
 
     /// `onReadable()`: runs `closure` whenever `stream` is readable. The loop
@@ -82,7 +99,13 @@ impl EventLoop {
         S: AsFd + 'static,
         F: FnMut(&str, &S) -> CallbackResult + 'static,
     {
-        Self::on_stream(stream, closure, Kind::Readable, Location::caller())
+        Self::on_stream(
+            stream,
+            closure,
+            Kind::Readable,
+            "on_readable",
+            Location::caller(),
+        )
     }
 
     /// `onWritable()`: runs `closure` whenever `stream` is writable. The loop
@@ -94,7 +117,13 @@ impl EventLoop {
         S: AsFd + 'static,
         F: FnMut(&str, &S) -> CallbackResult + 'static,
     {
-        Self::on_stream(stream, closure, Kind::Writable, Location::caller())
+        Self::on_stream(
+            stream,
+            closure,
+            Kind::Writable,
+            "on_writable",
+            Location::caller(),
+        )
     }
 
     #[cfg(unix)]
@@ -102,7 +131,8 @@ impl EventLoop {
         stream: S,
         closure: F,
         kind: fn(i32) -> Kind,
-        location: &Location<'_>,
+        method: &'static str,
+        location: &'static Location<'static>,
     ) -> String
     where
         S: AsFd + 'static,
@@ -111,7 +141,11 @@ impl EventLoop {
         let description = describe_closure::<F>(location);
         let kind = kind(driver::descriptor(&stream));
         let watch = driver::Watch { stream, closure };
-        driver::with(|driver| driver.add(kind, Closure::Stream(Box::new(watch)), description))
+        driver::with(|driver| {
+            let id = driver.add(kind, Closure::Stream(Box::new(watch)), description);
+            Self::created(driver, &id, method, location);
+            id
+        })
     }
 
     /// `onSignal()`: runs `closure` whenever the process receives `signal`.
@@ -127,40 +161,96 @@ impl EventLoop {
                 "Signal handling requires the pcntl extension",
             ));
         }
-        let description = describe_closure::<F>(Location::caller());
+        let location = Location::caller();
+        let description = describe_closure::<F>(location);
         Ok(driver::with(|driver| {
-            driver.add(
-                Kind::Signal(signal),
-                Closure::Signal(Box::new(closure)),
-                description,
-            )
+            let closure = Closure::Signal(Box::new(closure));
+            let id = driver.add(Kind::Signal(signal), closure, description);
+            Self::created(driver, &id, "on_signal", location);
+            id
         }))
+    }
+
+    /// Records the creation trace of a callback in a tracing driver.
+    fn created(
+        driver: &mut Driver,
+        callback_id: &str,
+        method: &'static str,
+        location: &'static Location<'static>,
+    ) {
+        if let Some(traces) = &mut driver.traces {
+            traces.created(callback_id, method, location);
+        }
+    }
+
+    /// Records a successful call in a tracing driver, or adds the traces of
+    /// the callback to the error.
+    fn traced(
+        driver: &mut Driver,
+        callback_id: &str,
+        result: Result<String, Thrown>,
+        record: fn(&mut Tracing, &str),
+    ) -> Result<String, Thrown> {
+        let Some(traces) = &mut driver.traces else {
+            return result;
+        };
+        match result {
+            Ok(id) => {
+                record(traces, callback_id);
+                Ok(id)
+            }
+            Err(error) => Err(traces.add_info(callback_id, error)),
+        }
     }
 
     /// `enable()`.
     pub fn enable(callback_id: &str) -> Result<String, Thrown> {
-        driver::with(|driver| driver.enable(callback_id))
+        driver::with(|driver| {
+            let result = driver.enable(callback_id);
+            Self::traced(driver, callback_id, result, Tracing::enabled)
+        })
     }
 
     /// `disable()`.
     pub fn disable(callback_id: &str) -> String {
-        driver::with(|driver| driver.disable(callback_id))
+        driver::with(|driver| {
+            if let Some(traces) = &mut driver.traces {
+                traces.disabled(callback_id);
+            }
+            driver.disable(callback_id)
+        })
     }
 
     /// `cancel()`.
+    #[track_caller]
     pub fn cancel(callback_id: &str) {
-        let removed = driver::with(|driver| driver.cancel(callback_id));
+        let location = Location::caller();
+        let removed = driver::with(|driver| {
+            let removed = driver.cancel(callback_id);
+            if let Some(traces) = &mut driver.traces {
+                traces.cancelled(callback_id, Some(location));
+            }
+            removed
+        });
         drop(removed);
     }
 
     /// `reference()`.
     pub fn reference(callback_id: &str) -> Result<String, Thrown> {
-        driver::with(|driver| driver.reference(callback_id))
+        driver::with(|driver| {
+            let result = driver.reference(callback_id);
+            Self::traced(driver, callback_id, result, Tracing::referenced)
+        })
     }
 
     /// `unreference()`.
     pub fn unreference(callback_id: &str) -> String {
-        driver::with(|driver| driver.unreference(callback_id))
+        driver::with(|driver| {
+            if let Some(traces) = &mut driver.traces {
+                traces.unreferenced(callback_id);
+            }
+            driver.unreference(callback_id)
+        })
     }
 
     /// `setErrorHandler()`: `handler` receives the exceptions callbacks
@@ -199,6 +289,13 @@ impl EventLoop {
                 .as_ref()
                 .map(|handler| handler.description.clone())
         })
+    }
+
+    /// `TracingDriver::dump()`: the callbacks that keep the loop running, with
+    /// where they were created. `None` when the driver is not a
+    /// [`TracingDriver`](crate::TracingDriver).
+    pub fn dump() -> Option<String> {
+        driver::with(|driver| driver.traces.as_ref().map(Tracing::dump))
     }
 
     /// `getIdentifiers()`.

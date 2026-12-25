@@ -7,8 +7,8 @@ use std::cell::RefCell;
 use std::fmt::Display;
 use std::sync::{Mutex, MutexGuard};
 
-use php_value::Thrown;
-use revolt_event_loop::EventLoop;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_revolt_event_loop::EventLoop;
 use signal_hook::low_level;
 
 thread_local! {

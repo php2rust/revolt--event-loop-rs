@@ -7,8 +7,8 @@ use std::cell::Cell;
 use std::io::{self, Write};
 use std::os::unix::net::UnixStream;
 
-use php_value::Value;
-use revolt_event_loop::{CallbackType, EventLoop, UNCAUGHT_THROWABLE};
+use php2rs_compatibility_tools::value::Value;
+use php2rs_revolt_event_loop::{CallbackType, EventLoop, UNCAUGHT_THROWABLE};
 
 use crate::support::{exception, previous, shared};
 
@@ -178,5 +178,26 @@ fn testRunInFiber() {
             .message
             .to_string()
             .contains("The event loop is already running")
+    );
+}
+
+/// The port has no fibers, so this is an error (`docs/differences.md`).
+#[test]
+fn a_suspension_in_a_callback_cannot_suspend() {
+    EventLoop::defer(|_| EventLoop::get_suspension().suspend().map(drop));
+    let error = EventLoop::run().unwrap_err();
+    assert_eq!(
+        "Can't suspend inside an event loop callback: the Rust port of revolt/event-loop has no fibers",
+        previous(&error).message.to_string()
+    );
+}
+
+#[test]
+fn a_loop_that_ends_without_resuming_main_is_an_error() {
+    let error = EventLoop::get_suspension().suspend().unwrap_err();
+    assert_eq!("Error", error.class);
+    assert_eq!(
+        "Event loop terminated without resuming the current suspension (the cause is either a fiber deadlock, or an incorrectly unreferenced/canceled watcher):",
+        error.message.to_string()
     );
 }

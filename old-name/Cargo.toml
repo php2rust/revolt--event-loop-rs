@@ -1,0 +1,13 @@
+[package]
+name = "revolt-event-loop"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-revolt-event-loop; use that crate instead"
+
+[dependencies]
+php2rs-revolt-event-loop = { path = "../crates/event-loop", default-features = false }
+
+[lints]
+workspace = true

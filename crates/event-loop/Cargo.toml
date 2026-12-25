@@ -1,15 +1,22 @@
 [package]
-name = "revolt-event-loop"
-version = "0.1.0"
+name = "php2rs-revolt-event-loop"
+# This crate's own version, then the version of revolt/event-loop it ports.
+version = "0.1.0+1.1.0"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
+description = "Port of revolt/event-loop to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/revolt--event-loop-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "revolt", "event-loop", "async"]
+include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
-description = "Port of revolt/event-loop: the EventLoop facade, its callbacks (defer, delay, repeat, streams, signals), error handling and the {main} suspension that symfony/tui uses, without fibers"
 
 [dependencies]
 indexmap = "2"
-php-value = { workspace = true }
+php2rs-compatibility-tools = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
 rustix = { version = "1.1.6", default-features = false, features = ["std", "event"] }

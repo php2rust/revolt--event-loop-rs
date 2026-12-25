@@ -2,14 +2,14 @@
 src/EventLoop.php	EventLoop	141	ported	crates/event-loop/src/event_loop.rs
 src/EventLoop/CallbackType.php	CallbackType	11	ported	crates/event-loop/src/callback_type.rs
 src/EventLoop/Driver.php	Driver	29	ported	crates/event-loop/src/driver.rs
-src/EventLoop/Driver/EvDriver.php	EvDriver	153	pending	
-src/EventLoop/Driver/EventDriver.php	EventDriver	172	pending	
-src/EventLoop/Driver/IoPollDriver.php	IoPollDriver	284	pending	
+src/EventLoop/Driver/EvDriver.php	EvDriver	153	n/a: a wrapper of the PHP extension ext-ev, which has no Rust counterpart	
+src/EventLoop/Driver/EventDriver.php	EventDriver	172	n/a: a wrapper of the PHP extension ext-event, which has no Rust counterpart	
+src/EventLoop/Driver/IoPollDriver.php	IoPollDriver	284	n/a: a wrapper of the Io\Poll classes of PHP 8.6, which have no Rust counterpart	
 src/EventLoop/Driver/StreamSelectDriver.php	StreamSelectDriver	248	ported	crates/event-loop/src/driver.rs
-src/EventLoop/Driver/TracingDriver.php	TracingDriver	220	pending	
-src/EventLoop/Driver/UvDriver.php	UvDriver	213	pending	
-src/EventLoop/DriverFactory.php	DriverFactory	57	ported	crates/event-loop/src/event_loop.rs
-src/EventLoop/FiberLocal.php	FiberLocal	47	pending	
+src/EventLoop/Driver/TracingDriver.php	TracingDriver	220	ported	crates/event-loop/src/tracing_driver.rs
+src/EventLoop/Driver/UvDriver.php	UvDriver	213	n/a: a wrapper of the PHP extension ext-uv, which has no Rust counterpart	
+src/EventLoop/DriverFactory.php	DriverFactory	57	ported	crates/event-loop/src/driver_factory.rs
+src/EventLoop/FiberLocal.php	FiberLocal	47	ported	crates/event-loop/src/fiber_local.rs
 src/EventLoop/Internal/AbstractDriver.php	AbstractDriver	482	ported	crates/event-loop/src/driver.rs
 src/EventLoop/Internal/ClosureHelper.php	ClosureHelper	21	ported	crates/event-loop/src/error.rs
 src/EventLoop/Internal/DeferCallback.php	DeferCallback	11	ported	crates/event-loop/src/driver.rs
