@@ -1,5 +1,5 @@
 //! Rust port of [revolt/event-loop](https://github.com/revoltphp/event-loop),
-//! for one thread and without fibers.
+//! for one thread.
 //!
 //! Upstream: none
 //!
@@ -10,17 +10,18 @@
 //! upstream's `StreamSelectDriver` on `poll(2)` (rustix), with signals
 //! delivered through signal-hook's self-pipe.
 //!
-//! PHP runs each callback in a fiber; Rust has no fibers, so a callback runs
-//! on the stack of [`EventLoop::run`] or [`Suspension::suspend`]. The loop's
-//! own state is kept between runs as upstream's loop fiber keeps it, so a
-//! suspension of `{main}` that is resumed from a callback returns at the same
-//! point. A suspension created inside a callback cannot suspend.
+//! As in PHP, callbacks run in a fiber with its own stack. So a callback can
+//! suspend at any depth ([`Suspension::suspend`]), and the loop runs the
+//! others. The loop's own state is kept between runs as upstream's loop fiber
+//! keeps it, so a suspension of `{main}` that is resumed from a callback
+//! returns at the same point.
 
 mod callback_type;
 mod driver;
 mod driver_factory;
 mod error;
 mod event_loop;
+mod fiber;
 mod fiber_local;
 mod suspension;
 mod timer_queue;

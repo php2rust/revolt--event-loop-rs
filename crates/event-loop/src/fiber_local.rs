@@ -1,27 +1,34 @@
-//! Storage that is separate for `{main}` and for each callback.
+//! Storage that is separate for `{main}` and for each fiber.
 //!
 //! Upstream: revolt/event-loop src/EventLoop/FiberLocal.php
 
 use std::any::Any;
 use std::cell::RefCell;
 use std::collections::HashMap;
+use std::fmt;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::{fmt, mem};
 
 use php2rs_compatibility_tools::value::Thrown;
 
 use crate::driver;
+use crate::fiber::FiberId;
 
 type Storage = HashMap<u64, Box<dyn Any>>;
 
 thread_local! {
-    /// The values of `{main}` and of the running callback, by instance.
-    static LOCAL_STORAGE: RefCell<[Storage; 2]> = RefCell::default();
+    /// The values of each fiber, by instance. `None` is `{main}`.
+    static LOCAL_STORAGE: RefCell<HashMap<Option<FiberId>, Storage>> = RefCell::default();
 }
 
-/// `Fiber::getCurrent()`: the index of the current storage.
-fn current() -> usize {
-    usize::from(driver::with(|driver| driver.executing()))
+/// `Fiber::getCurrent()`.
+fn current() -> Option<FiberId> {
+    driver::with(|driver| driver.current_fiber)
+}
+
+/// Forgets the values of a fiber that terminated.
+pub fn forget(fiber: FiberId) {
+    let values = LOCAL_STORAGE.with_borrow_mut(|storage| storage.remove(&Some(fiber)));
+    drop(values);
 }
 
 /// `Revolt\EventLoop\FiberLocal`: a value that `{main}` and each callback
@@ -52,8 +59,12 @@ impl<T: Clone + 'static> FiberLocal<T> {
     /// `set()`.
     pub fn set(&self, value: T) {
         let fiber = current();
-        let previous = LOCAL_STORAGE
-            .with_borrow_mut(|storage| storage[fiber].insert(self.id, Box::new(value)));
+        let previous = LOCAL_STORAGE.with_borrow_mut(|storage| {
+            storage
+                .entry(fiber)
+                .or_default()
+                .insert(self.id, Box::new(value))
+        });
         // Dropped outside the borrow: it may have a destructor that reads a value.
         drop(previous);
     }
@@ -61,7 +72,8 @@ impl<T: Clone + 'static> FiberLocal<T> {
     /// `unset()`.
     pub fn unset(&self) {
         let fiber = current();
-        let previous = LOCAL_STORAGE.with_borrow_mut(|storage| storage[fiber].remove(&self.id));
+        let previous =
+            LOCAL_STORAGE.with_borrow_mut(|storage| storage.get_mut(&fiber)?.remove(&self.id));
         drop(previous);
     }
 
@@ -70,8 +82,9 @@ impl<T: Clone + 'static> FiberLocal<T> {
     pub fn get(&self) -> Result<T, Thrown> {
         let fiber = current();
         let value = LOCAL_STORAGE.with_borrow(|storage| {
-            storage[fiber]
-                .get(&self.id)
+            storage
+                .get(&fiber)
+                .and_then(|values| values.get(&self.id))
                 .and_then(|value| value.downcast_ref::<T>())
                 .cloned()
         });
@@ -89,7 +102,7 @@ impl FiberLocal<()> {
     /// callback that calls it.
     pub fn clear() {
         let fiber = current();
-        let cleared = LOCAL_STORAGE.with_borrow_mut(|storage| mem::take(&mut storage[fiber]));
+        let cleared = LOCAL_STORAGE.with_borrow_mut(|storage| storage.remove(&fiber));
         drop(cleared);
     }
 }
@@ -98,9 +111,12 @@ impl<T> Drop for FiberLocal<T> {
     /// Upstream keeps the values in a `WeakMap` by instance.
     fn drop(&mut self) {
         let values = LOCAL_STORAGE.try_with(|storage| {
-            storage
-                .try_borrow_mut()
-                .map(|mut storage| storage.each_mut().map(|storage| storage.remove(&self.id)))
+            storage.try_borrow_mut().map(|mut storage| {
+                let removed = storage
+                    .values_mut()
+                    .filter_map(|values| values.remove(&self.id));
+                removed.collect::<Vec<_>>()
+            })
         });
         drop(values);
     }

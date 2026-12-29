@@ -5,10 +5,11 @@
 //! `AbstractDriver` and `StreamSelectDriver` are one type here: the state
 //! lives in a [`Driver`] per thread, and the functions that invoke callbacks
 //! borrow it only between invocations, so callbacks can call the
-//! [`EventLoop`](crate::EventLoop) facade. Upstream's loop fiber and
-//! callback fiber become [`run_callback`] and [`invoke_callbacks`]; where
-//! the loop fiber would suspend to `{main}`, they return the interrupt, and
-//! [`LoopFiber`] records where to continue on the next run.
+//! [`EventLoop`](crate::EventLoop) facade. Callbacks run in fibers, as
+//! upstream ([`fiber`]). Upstream's loop fiber is no fiber here: it is
+//! [`run_callback`] and [`invoke_callbacks`]; where it would suspend to
+//! `{main}`, they return the interrupt, and [`LoopFiber`] records where to
+//! continue on the next run.
 
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
@@ -22,6 +23,7 @@ use php2rs_compatibility_tools::value::{Thrown, Value};
 use crate::callback_type::CallbackType;
 use crate::driver_factory;
 use crate::error::{self, InvalidCallbackError, UNCAUGHT_THROWABLE, UncaughtThrowable};
+use crate::fiber::{self, Fiber, FiberId, Yielded};
 use crate::fiber_local::FiberLocal;
 use crate::timer_queue::TimerQueue;
 use crate::tracing_driver::Tracing;
@@ -94,7 +96,7 @@ struct Callback {
     state: State,
     referenced: bool,
     description: String,
-    /// `None` while the callback runs.
+    /// `None` while the callback runs or is suspended.
     closure: Option<Closure>,
 }
 
@@ -147,7 +149,16 @@ enum LoopFiber {
     InTick,
 }
 
-/// The state of a `{main}` suspension, by generation.
+/// The code that a suspension suspends.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Target {
+    /// `{main}`, by generation: a new one starts when the previous one dies.
+    Main(u64),
+    /// A fiber: a callback, a microtask or an error handler.
+    Fiber(FiberId),
+}
+
+/// The state of a suspension.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SuspensionState {
     Idle,
@@ -171,6 +182,8 @@ pub struct Driver {
     enable_defer_queue: IndexSet<String>,
     microtask_queue: VecDeque<Microtask>,
     callback_queue: VecDeque<String>,
+    /// The suspended signal callbacks whose signal came again.
+    missed_signals: IndexSet<String>,
     pub(crate) error_handler: Option<ErrorHandler>,
     /// Counts `setErrorHandler()` calls, so a handler that replaces itself
     /// is not put back.
@@ -183,7 +196,18 @@ pub struct Driver {
     executing: bool,
     timer_queue: TimerQueue,
     pub(crate) main_suspension: u64,
-    pub(crate) suspensions: HashMap<u64, SuspensionState>,
+    pub(crate) suspensions: HashMap<Target, SuspensionState>,
+    /// The fibers that do not run now.
+    pub(crate) fibers: HashMap<FiberId, Fiber>,
+    /// The code of the fiber that starts now.
+    pub(crate) starting: Option<Box<dyn FnOnce(FiberId)>>,
+    /// What the fiber that continues now gets from `Fiber::resume()`.
+    pub(crate) transfer: Option<Interrupt>,
+    /// `\Fiber::getCurrent()`: `None` in `{main}`.
+    pub(crate) current_fiber: Option<FiberId>,
+    /// `$callbackFiber`: `None` before the first callback, and after a
+    /// callback that suspended.
+    callback_fiber: Option<FiberId>,
     /// Upstream's `TracingDriver` around this driver.
     pub(crate) traces: Option<Tracing>,
     #[cfg(unix)]
@@ -215,7 +239,13 @@ impl fmt::Debug for Driver {
 }
 
 thread_local! {
-    static DRIVER: RefCell<Driver> = RefCell::new(driver_factory::create());
+    static DRIVER: RefCell<Driver> = {
+        // The crate `generator` has its own data for each thread. A thread
+        // drops its data in reverse order, and the fibers of the driver need
+        // that data while they drop, so it must be there first.
+        generator::is_generator();
+        RefCell::new(driver_factory::create())
+    };
 }
 
 /// Runs `f` on this thread's driver. Never called while `f` of another
@@ -255,6 +285,7 @@ impl Driver {
             enable_defer_queue: IndexSet::new(),
             microtask_queue: VecDeque::new(),
             callback_queue: VecDeque::new(),
+            missed_signals: IndexSet::new(),
             error_handler: None,
             error_handler_generation: 0,
             interrupt: None,
@@ -265,6 +296,11 @@ impl Driver {
             timer_queue: TimerQueue::new(),
             main_suspension: 0,
             suspensions: HashMap::new(),
+            fibers: HashMap::new(),
+            starting: None,
+            transfer: None,
+            current_fiber: None,
+            callback_fiber: None,
             traces: None,
             #[cfg(unix)]
             io: unix::Io::default(),
@@ -383,6 +419,7 @@ impl Driver {
     #[must_use]
     pub(crate) fn cancel(&mut self, callback_id: &str) -> Option<impl Sized + use<>> {
         self.disable(callback_id);
+        self.missed_signals.shift_remove(callback_id);
         self.callbacks.shift_remove(callback_id)
     }
 
@@ -442,6 +479,11 @@ impl Driver {
     /// The loop body runs: a callback is executing now.
     pub(crate) const fn executing(&self) -> bool {
         self.executing
+    }
+
+    /// A terminated fiber has no suspension: a resume of it is an error.
+    pub(crate) fn forget_suspension(&mut self, fiber: FiberId) {
+        self.suspensions.remove(&Target::Fiber(fiber));
     }
 
     pub(crate) fn set_interrupt(&mut self, interrupt: Interrupt) {
@@ -587,6 +629,13 @@ impl Driver {
             } else {
                 0
             };
+            if callback.closure.is_none() {
+                // The callback is suspended, and its closure with it.
+                if signal != 0 {
+                    self.missed_signals.insert(id);
+                }
+                continue;
+            }
             let (closure, description, owned) = match kind {
                 Kind::Defer | Kind::Timer { repeat: false, .. } => {
                     self.disable(&id);
@@ -632,6 +681,9 @@ impl Driver {
         match self.callbacks.get_mut(id) {
             Some(callback) if callback.closure.is_none() => {
                 callback.closure = Some(closure);
+                if self.missed_signals.shift_remove(id) {
+                    self.enqueue_callback(id);
+                }
                 None
             }
             _ => Some(closure),
@@ -658,7 +710,7 @@ fn error(description: &str, exception: Thrown) {
             .take()
             .map(|handler| (handler, driver.error_handler_generation))
     });
-    let Some((mut handler, generation)) = handler else {
+    let Some((handler, generation)) = handler else {
         // Explicitly override the previous interrupt if it exists in this case, hiding the exception is worse.
         let exception = if exception.class == UNCAUGHT_THROWABLE {
             exception
@@ -668,6 +720,13 @@ fn error(description: &str, exception: Thrown) {
         with(|driver| driver.set_interrupt(Interrupt::Throw(exception)));
         return;
     };
+    // The handler has its own fiber, so it can suspend.
+    let fiber = fiber::create(move |_| error_callback(handler, generation, exception));
+    fiber::run(fiber, None);
+}
+
+/// Upstream's `$errorCallback`: the body of the fiber of an error handler.
+fn error_callback(mut handler: ErrorHandler, generation: u64, exception: Thrown) {
     let result = (handler.closure)(exception);
     let description = handler.description.clone();
     let replaced = with(|driver| {
@@ -693,44 +752,73 @@ fn interrupted() -> bool {
     with(|driver| driver.interrupt.is_some())
 }
 
-/// Upstream's callback fiber: runs microtasks and queued callbacks until
-/// an interrupt is set or both queues are empty.
-fn callback_fiber() {
+/// Whether `fiber` runs the callbacks. When a callback suspends, a new
+/// fiber takes its place, and the old one ends after its callback.
+fn is_callback_fiber(fiber: FiberId) -> bool {
+    with(|driver| driver.callback_fiber == Some(fiber))
+}
+
+/// `invokeMicrotasks()`: `false` when `fiber` must end.
+fn invoke_microtasks(fiber: FiberId) -> bool {
+    while let Some(task) = with(|driver| driver.microtask_queue.pop_front()) {
+        if let Err(exception) = (task.closure)() {
+            error(&task.description, exception);
+        }
+        FiberLocal::clear();
+        if !is_callback_fiber(fiber) {
+            return false;
+        }
+        if interrupted() {
+            fiber::suspend(Yielded::Marker);
+        }
+    }
+    true
+}
+
+/// The body of upstream's callback fiber: runs microtasks and queued
+/// callbacks, and suspends when an interrupt is set or both queues are
+/// empty.
+fn callback_fiber(fiber: FiberId) {
     loop {
-        while let Some(task) = with(|driver| driver.microtask_queue.pop_front()) {
-            if let Err(exception) = (task.closure)() {
-                error(&task.description, exception);
+        if !invoke_microtasks(fiber) {
+            return;
+        }
+        while let Some(prepared) = with(Driver::next_callback) {
+            invoke(prepared);
+            if !is_callback_fiber(fiber) {
+                return;
             }
-            FiberLocal::clear();
             if interrupted() {
+                fiber::suspend(Yielded::Marker);
+            }
+            if !invoke_microtasks(fiber) {
                 return;
             }
         }
-        let Some(prepared) = with(Driver::next_callback) else {
-            return;
-        };
-        let Prepared {
-            id,
-            mut closure,
-            description,
-            signal,
-            owned,
-        } = prepared;
-        let result = closure.call(&id, signal);
-        let leftover = if owned {
-            Some(closure)
-        } else {
-            with(|driver| driver.restore(&id, closure))
-        };
-        if let Err(exception) = result {
-            error(&description, exception);
-        }
-        FiberLocal::clear();
-        drop(leftover);
-        if interrupted() {
-            return;
-        }
+        fiber::suspend(Yielded::Marker);
     }
+}
+
+/// Runs one callback.
+fn invoke(prepared: Prepared) {
+    let Prepared {
+        id,
+        mut closure,
+        description,
+        signal,
+        owned,
+    } = prepared;
+    let result = closure.call(&id, signal);
+    let leftover = if owned {
+        Some(closure)
+    } else {
+        with(|driver| driver.restore(&id, closure))
+    };
+    if let Err(exception) = result {
+        error(&description, exception);
+    }
+    FiberLocal::clear();
+    drop(leftover);
 }
 
 /// `invokeCallbacks()`: returns the interrupt the loop fiber would suspend
@@ -742,7 +830,15 @@ fn invoke_callbacks() -> Option<Interrupt> {
         if !queued {
             return None;
         }
-        callback_fiber();
+        let fiber = with(|driver| driver.callback_fiber).unwrap_or_else(|| {
+            let fiber = fiber::create(callback_fiber);
+            with(|driver| driver.callback_fiber = Some(fiber));
+            fiber
+        });
+        if fiber::run(fiber, None) != Yielded::Marker {
+            // createCallbackFiber()
+            with(|driver| driver.callback_fiber = None);
+        }
         if let Some(interrupt) = with(|driver| driver.interrupt.take()) {
             return Some(interrupt);
         }

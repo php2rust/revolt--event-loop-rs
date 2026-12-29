@@ -19,9 +19,9 @@ they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
 
-An unofficial Rust port of [revolt/event-loop](https://github.com/revoltphp/event-loop) v1.1.0, the PHP event loop: the `EventLoop` facade; defer, delay, repeat, readable, writable and signal callbacks; microtasks; the error handler; the suspension of `{main}`; `FiberLocal`; and the tracing driver. The driver is upstream's `StreamSelectDriver` on `poll(2)` (rustix), with signals delivered through signal-hook's self-pipe. The upstream revision is pinned in `parity/packages.tsv`; `parity/classes/` lists every upstream file and whether it is ported yet.
+An unofficial Rust port of [revolt/event-loop](https://github.com/revoltphp/event-loop) v1.1.0, the PHP event loop: the `EventLoop` facade; defer, delay, repeat, readable, writable and signal callbacks; microtasks; the error handler; the suspension of `{main}` and of callbacks; `FiberLocal`; and the tracing driver. The driver is upstream's `StreamSelectDriver` on `poll(2)` (rustix), with signals delivered through signal-hook's self-pipe. The upstream revision is pinned in `parity/packages.tsv`; `parity/classes/` lists every upstream file and whether it is ported yet.
 
-PHP runs each callback in a fiber; Rust has no fibers. A callback runs on the stack of `EventLoop::run()` or `Suspension::suspend()`, and the loop keeps its place between runs as upstream's loop fiber does. So a suspension of `{main}` that a callback resumes returns at the same point. A suspension inside a callback cannot suspend ([issue 4](https://github.com/php2rust/revolt--event-loop-rs/issues/4)). The ext-ev, ext-event, ext-uv and io_poll drivers wrap PHP extensions and are not ported.
+As in PHP, callbacks run in a fiber: a stack of their own, from the crate [`generator`](https://crates.io/crates/generator). So a callback can suspend in the middle of a function and continue later, while the loop runs other callbacks. The loop keeps its place between runs as upstream's loop fiber does, so a suspension of `{main}` that a callback resumes returns at the same point. The ext-ev, ext-event, ext-uv and io_poll drivers wrap PHP extensions and are not ported.
 
 ## Crate
 
@@ -35,8 +35,8 @@ every known difference from PHP. Nothing is published on crates.io.
 
 | Package | Tests | Ported | n/a | Pending |
 |---|---:|---:|---:|---:|
-| revolt/event-loop | 467 | 151 | 316 | 0 |
-| **Total** | 467 | 151 | 316 | 0 |
+| revolt/event-loop | 467 | 163 | 304 | 0 |
+| **Total** | 467 | 163 | 304 | 0 |
 
 `DriverTest` runs once per driver upstream; its rows are counted under each driver's test class. `StreamSelectDriverTest`'s and `TracingDriverTest`'s apply here.
 

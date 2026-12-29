@@ -1,46 +1,36 @@
-//! Suspending `{main}` until a callback resumes it.
+//! Suspending `{main}` or a callback until another callback resumes it.
 //!
 //! Upstream: revolt/event-loop src/EventLoop/Suspension.php src/EventLoop/Internal/DriverSuspension.php
 
 use php2rs_compatibility_tools::value::{Thrown, Value};
 
-use crate::driver::{self, Interrupt, SuspensionState};
+use crate::driver::{self, Interrupt, SuspensionState, Target};
 use crate::error;
+use crate::event_loop::EventLoop;
+use crate::fiber::{self, Yielded};
 
-/// `Revolt\EventLoop\Suspension` of `{main}`: [`Suspension::suspend`] runs
-/// the loop until a callback calls [`Suspension::resume`] or
-/// [`Suspension::throw`].
+/// `Revolt\EventLoop\Suspension` of `{main}` or of a callback.
 ///
-/// PHP also suspends fibers; there are none here, so a suspension got inside
-/// a callback cannot suspend.
+/// In `{main}`, [`Suspension::suspend`] runs the loop until a callback calls
+/// [`Suspension::resume`] or [`Suspension::throw`]. In a callback, it stops
+/// the callback, and the loop runs the other callbacks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Suspension {
-    /// The `{main}` suspension's generation: a new one starts when the
-    /// previous one dies.
-    generation: u64,
-    /// Got inside a callback: upstream's suspension of a fiber.
-    in_callback: bool,
+    target: Target,
 }
 
 impl Suspension {
     /// `EventLoop::getSuspension()`.
     pub(crate) fn get() -> Self {
         driver::with(|driver| {
-            if driver.executing() {
-                return Self {
-                    generation: 0,
-                    in_callback: true,
-                };
-            }
-            let generation = driver.main_suspension;
+            let target = driver
+                .current_fiber
+                .map_or(Target::Main(driver.main_suspension), Target::Fiber);
             driver
                 .suspensions
-                .entry(generation)
+                .entry(target)
                 .or_insert(SuspensionState::Idle);
-            Self {
-                generation,
-                in_callback: false,
-            }
+            Self { target }
         })
     }
 
@@ -48,7 +38,7 @@ impl Suspension {
         driver::with(|driver| {
             driver
                 .suspensions
-                .get(&self.generation)
+                .get(&self.target)
                 .copied()
                 .unwrap_or(SuspensionState::Idle)
         })
@@ -56,7 +46,7 @@ impl Suspension {
 
     fn set_state(self, state: SuspensionState) {
         driver::with(|driver| {
-            driver.suspensions.insert(self.generation, state);
+            driver.suspensions.insert(self.target, state);
         });
     }
 
@@ -77,30 +67,31 @@ impl Suspension {
     }
 
     fn wake(self, interrupt: Interrupt, not_pending: &str) -> Result<(), Thrown> {
-        if self.in_callback {
-            return Err(error::error(not_pending));
-        }
         match self.state() {
             // Ignore spurious resumes to old dead {main} suspension.
             SuspensionState::Dead => Ok(()),
             SuspensionState::Idle => Err(error::error(not_pending)),
             SuspensionState::Pending => {
                 self.set_state(SuspensionState::Idle);
-                // Suspend event loop fiber to {main}.
-                driver::with(|driver| driver.set_interrupt(interrupt));
+                match self.target {
+                    Target::Fiber(fiber) => EventLoop::queue(move || {
+                        fiber::run(fiber, Some(interrupt));
+                        Ok(())
+                    }),
+                    // Suspend event loop fiber to {main}.
+                    Target::Main(_) => driver::with(|driver| driver.set_interrupt(interrupt)),
+                }
                 Ok(())
             }
         }
     }
 
-    /// `suspend()`: runs the loop until this suspension is resumed, and
-    /// returns the value it is resumed with.
+    /// `suspend()`: waits until this suspension is resumed, and returns the
+    /// value it is resumed with.
+    ///
+    /// A callback that nothing resumes stays suspended. Its variables are
+    /// dropped when the thread ends or gets another driver.
     pub fn suspend(self) -> Result<Value, Thrown> {
-        if self.in_callback {
-            return Err(error::error(
-                "Can't suspend inside an event loop callback: the Rust port of revolt/event-loop has no fibers",
-            ));
-        }
         match self.state() {
             SuspensionState::Dead => {
                 return Err(error::error(
@@ -114,10 +105,21 @@ impl Suspension {
             }
             SuspensionState::Idle => {}
         }
-        if driver::with(|driver| driver.executing()) {
+        let fiber = driver::with(|driver| driver.current_fiber);
+        if !matches!((self.target, fiber), (Target::Main(_), None))
+            && fiber.map(Target::Fiber) != Some(self.target)
+        {
             return Err(error::error("Must not call suspend() from another fiber"));
         }
         self.set_state(SuspensionState::Pending);
+        if fiber.is_some() {
+            // Awaiting from within a fiber.
+            return match fiber::suspend(Yielded::Suspended) {
+                Some(Interrupt::Resume(value)) => Ok(value),
+                Some(Interrupt::Throw(exception)) => Err(exception),
+                None => Ok(Value::Null),
+            };
+        }
         // Awaiting from {main}.
         let result = driver::run_callback()?;
         if self.state() == SuspensionState::Pending {
@@ -125,7 +127,7 @@ impl Suspension {
             driver::with(|driver| {
                 driver
                     .suspensions
-                    .insert(self.generation, SuspensionState::Dead);
+                    .insert(self.target, SuspensionState::Dead);
                 driver.main_suspension += 1;
             });
             // Unwrap any uncaught exceptions from the event loop.
