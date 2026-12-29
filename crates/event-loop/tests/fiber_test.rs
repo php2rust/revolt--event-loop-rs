@@ -8,7 +8,7 @@ use std::collections::HashSet;
 use std::sync::mpsc;
 use std::thread;
 
-use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::{Thrown, Value};
 use php2rs_revolt_event_loop::{Driver, EventLoop, FiberLocal, Suspension, UNCAUGHT_THROWABLE};
 
 use crate::support::{exception, previous, shared};
@@ -109,7 +109,7 @@ fn testSuspensionWithinCallbackGarbageCollection() {
 fn suspend_and_note_the_depth(
     suspensions: &RefCell<Vec<Suspension>>,
     depths: &RefCell<Vec<usize>>,
-) -> Result<(), php2rs_compatibility_tools::value::Thrown> {
+) -> Result<(), Thrown> {
     let suspension = EventLoop::get_suspension();
     suspensions.borrow_mut().push(suspension);
     suspension.suspend()?;
