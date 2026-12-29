@@ -1,7 +1,6 @@
 //! Upstream: revolt/event-loop test/EventLoopTest.php
 //!
-//! The tests of fibers suspended inside callbacks are not ported: Rust has
-//! no fibers (see `parity/`).
+//! The tests of callbacks that suspend are in `fiber_test.rs`.
 
 use std::cell::Cell;
 use std::io::{self, Write};
@@ -9,8 +8,9 @@ use std::os::unix::net::UnixStream;
 
 use php2rs_compatibility_tools::value::Value;
 use php2rs_revolt_event_loop::{CallbackType, EventLoop, UNCAUGHT_THROWABLE};
+use signal_hook::consts::SIGUSR2;
 
-use crate::support::{exception, previous, shared};
+use crate::support::{exception, kill, previous, shared, signals};
 
 #[test]
 fn testDelayWithNegativeDelay() {
@@ -181,17 +181,6 @@ fn testRunInFiber() {
     );
 }
 
-/// The port has no fibers, so this is an error (`docs/differences.md`).
-#[test]
-fn a_suspension_in_a_callback_cannot_suspend() {
-    EventLoop::defer(|_| EventLoop::get_suspension().suspend().map(drop));
-    let error = EventLoop::run().unwrap_err();
-    assert_eq!(
-        "Can't suspend inside an event loop callback: the Rust port of revolt/event-loop has no fibers",
-        previous(&error).message.to_string()
-    );
-}
-
 #[test]
 fn a_loop_that_ends_without_resuming_main_is_an_error() {
     let error = EventLoop::get_suspension().suspend().unwrap_err();
@@ -200,4 +189,32 @@ fn a_loop_that_ends_without_resuming_main_is_an_error() {
         "Event loop terminated without resuming the current suspension (the cause is either a fiber deadlock, or an incorrectly unreferenced/canceled watcher):",
         error.message.to_string()
     );
+}
+
+/// A signal during the suspension of its callback is not lost.
+#[test]
+fn a_signal_waits_for_its_suspended_callback() {
+    let _signals = signals();
+    let signal = SIGUSR2;
+    let count = shared(Cell::new(0));
+    EventLoop::on_signal(signal, move |id, _| {
+        count.set(count.get() + 1);
+        if count.get() == 2 {
+            EventLoop::cancel(id);
+            return Ok(());
+        }
+        kill(signal);
+        let suspension = EventLoop::get_suspension();
+        EventLoop::delay(0.05, move |_| suspension.resume(Value::Null))?;
+        suspension.suspend()?;
+        assert_eq!(1, count.get());
+        Ok(())
+    })
+    .unwrap();
+    EventLoop::defer(move |_| {
+        kill(signal);
+        Ok(())
+    });
+    EventLoop::run().unwrap();
+    assert_eq!(2, count.get());
 }

@@ -12,4 +12,5 @@ mod driver;
 #[cfg(unix)]
 mod event_loop_test;
 mod fiber_local_test;
+mod fiber_test;
 mod support;

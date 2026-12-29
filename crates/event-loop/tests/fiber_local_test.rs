@@ -1,7 +1,6 @@
 //! Upstream: revolt/event-loop test/FiberLocalTest.php
 //!
-//! The tests that suspend inside a callback are not ported: Rust has no
-//! fibers (see `parity/`).
+//! The tests that suspend inside a callback are in `fiber_test.rs`.
 
 use std::cell::Cell;
 
@@ -80,7 +79,7 @@ fn testInitializeThrow() {
     assert_eq!("Exception", fiber_local.get().unwrap_err().class);
 }
 
-/// The parts of upstream's `testManualClear()` that need no fibers.
+/// The parts of upstream's `testManualClear()` that need no suspension.
 #[test]
 fn clear_forgets_only_the_values_of_the_caller() {
     let fiber_local = initial();

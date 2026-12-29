@@ -15,6 +15,9 @@ include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
 
 [dependencies]
+# The fibers of callbacks: a stack for each, with a yield that needs no unsafe
+# code here (docs/port.md compares the crates).
+generator = "0.8.17"
 indexmap = "2"
 php2rs-compatibility-tools = { workspace = true }
 

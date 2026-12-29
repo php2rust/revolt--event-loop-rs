@@ -425,44 +425,44 @@ test/Driver/UvDriverTest.php	UvDriverTest::testUncaughtThrowableInstanceIsRethro
 test/Driver/UvDriverTest.php	UvDriverTest::testUncaughtThrowableInstanceIsRethrownAsIsFromErrorHandler	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
 test/Driver/UvDriverTest.php	UvDriverTest::testUnreferencedDeferredCallbackStillExecutes	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
 test/Driver/UvDriverTest.php	UvDriverTest::testUnresolvedEventsAreReenabledOnRunFollowingPreviousStop	n/a: the ext-uv driver is not ported; DriverTest runs as StreamSelectDriverTest	
-test/EventLoopTest.php	EventLoopTest::testDeferredCallbackDoesNotRunInsideFiberSuspendedByDestructor	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testDeferredCallbackDoesNotRunInsideResumedFiber	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testDeferredCallbackDoesNotRunInsideFiberSuspendedByDestructor	n/a: a closure is dropped when its callback is cancelled, not when the loop skips it	
+test/EventLoopTest.php	EventLoopTest::testDeferredCallbackDoesNotRunInsideResumedFiber	ported	crates/event-loop/tests/fiber_test.rs::testDeferredCallbackDoesNotRunInsideResumedFiber
 test/EventLoopTest.php	EventLoopTest::testDelayWithNegativeDelay	ported	crates/event-loop/tests/event_loop_test.rs::testDelayWithNegativeDelay
-test/EventLoopTest.php	EventLoopTest::testDoubleResumeWithinFiber	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testEventLoopResumptionWithQueueInGarbageCollection	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testEventLoopResumptionWithQueueInGarbageCollectionNested	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testExceptionFromDirectlyResumedFiberIsThrownAfterResumingCallbackReturns	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testExceptionFromResumedFiberLeavesNextMicrotaskToNextRun	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testFiberDestroyedWhileSuspended	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testFiberResumedDirectlyFromCallbackLeavesMicrotasksUntilCallbackReturns	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testFiberResumedDirectlyFromMainLeavesMicrotasksToNextRun	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testFiberReuse	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testDoubleResumeWithinFiber	ported	crates/event-loop/tests/fiber_test.rs::testDoubleResumeWithinFiber
+test/EventLoopTest.php	EventLoopTest::testEventLoopResumptionWithQueueInGarbageCollection	n/a: PHP's cycle collector destroys a suspended fiber that nothing can resume; Rust has no such collector	
+test/EventLoopTest.php	EventLoopTest::testEventLoopResumptionWithQueueInGarbageCollectionNested	n/a: PHP's cycle collector destroys a suspended fiber that nothing can resume; Rust has no such collector	
+test/EventLoopTest.php	EventLoopTest::testExceptionFromDirectlyResumedFiberIsThrownAfterResumingCallbackReturns	n/a: uses a PHP \Fiber object directly; the port has only suspensions	
+test/EventLoopTest.php	EventLoopTest::testExceptionFromResumedFiberLeavesNextMicrotaskToNextRun	ported	crates/event-loop/tests/fiber_test.rs::testExceptionFromResumedFiberLeavesNextMicrotaskToNextRun
+test/EventLoopTest.php	EventLoopTest::testFiberDestroyedWhileSuspended	n/a: PHP's cycle collector destroys a suspended fiber that nothing can resume; Rust has no such collector	
+test/EventLoopTest.php	EventLoopTest::testFiberResumedDirectlyFromCallbackLeavesMicrotasksUntilCallbackReturns	n/a: uses a PHP \Fiber object directly; the port has only suspensions	
+test/EventLoopTest.php	EventLoopTest::testFiberResumedDirectlyFromMainLeavesMicrotasksToNextRun	n/a: uses a PHP \Fiber object directly; the port has only suspensions	
+test/EventLoopTest.php	EventLoopTest::testFiberReuse	n/a: uses a PHP \Fiber object directly; the port has only suspensions	
 test/EventLoopTest.php	EventLoopTest::testGet	n/a: there is no getDriver(); each thread's driver is behind the EventLoop facade	
 test/EventLoopTest.php	EventLoopTest::testOnReadable	ported	crates/event-loop/tests/event_loop_test.rs::testOnReadable
 test/EventLoopTest.php	EventLoopTest::testOnWritable	ported	crates/event-loop/tests/event_loop_test.rs::testOnWritable
 test/EventLoopTest.php	EventLoopTest::testReflection	ported	crates/event-loop/tests/event_loop_test.rs::testReflection
 test/EventLoopTest.php	EventLoopTest::testRepeatWithNegativeInterval	ported	crates/event-loop/tests/event_loop_test.rs::testRepeatWithNegativeInterval
-test/EventLoopTest.php	EventLoopTest::testResumedCallbackFibersDoNotNestInEachOther	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testResumedFibersRunInOrderWithQueuedMicrotasks	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testResumedQueueFibersDoNotNestInEachOther	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testResumedCallbackFibersDoNotNestInEachOther	ported	crates/event-loop/tests/fiber_test.rs::testResumedCallbackFibersDoNotNestInEachOther
+test/EventLoopTest.php	EventLoopTest::testResumedFibersRunInOrderWithQueuedMicrotasks	ported	crates/event-loop/tests/fiber_test.rs::testResumedFibersRunInOrderWithQueuedMicrotasks
+test/EventLoopTest.php	EventLoopTest::testResumedQueueFibersDoNotNestInEachOther	ported	crates/event-loop/tests/fiber_test.rs::testResumedQueueFibersDoNotNestInEachOther
 test/EventLoopTest.php	EventLoopTest::testRun	ported	crates/event-loop/tests/event_loop_test.rs::testRun
 test/EventLoopTest.php	EventLoopTest::testRunAfterSuspension	ported	crates/event-loop/tests/event_loop_test.rs::testRunAfterSuspension
 test/EventLoopTest.php	EventLoopTest::testRunInFiber	ported	crates/event-loop/tests/event_loop_test.rs::testRunInFiber
 test/EventLoopTest.php	EventLoopTest::testSuspensionAfterRun	ported	crates/event-loop/tests/event_loop_test.rs::testSuspensionAfterRun
-test/EventLoopTest.php	EventLoopTest::testSuspensionResumptionWithQueueInGarbageCollection	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testSuspensionResumptionWithQueueInGarbageCollectionNested	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testSuspensionResumptionWithQueueInGarbageCollection	n/a: PHP's cycle collector destroys a suspended fiber that nothing can resume; Rust has no such collector	
+test/EventLoopTest.php	EventLoopTest::testSuspensionResumptionWithQueueInGarbageCollectionNested	n/a: PHP's cycle collector destroys a suspended fiber that nothing can resume; Rust has no such collector	
 test/EventLoopTest.php	EventLoopTest::testSuspensionThrowingErrorViaInterrupt	ported	crates/event-loop/tests/event_loop_test.rs::testSuspensionThrowingErrorViaInterrupt
 test/EventLoopTest.php	EventLoopTest::testSuspensionThrowingErrorViaInterrupt2	ported	crates/event-loop/tests/event_loop_test.rs::testSuspensionThrowingErrorViaInterrupt2
-test/EventLoopTest.php	EventLoopTest::testSuspensionWithinCallback	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testSuspensionWithinCallbackGarbageCollection	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testSuspensionWithinCallbackGarbageCollectionSuspended	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testSuspensionWithinFiber	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testSuspensionWithinQueue	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
-test/EventLoopTest.php	EventLoopTest::testTimerCallbackDoesNotRunInsideDirectlyResumedFiber	n/a: needs PHP fibers: Rust has none, so a callback cannot suspend	
+test/EventLoopTest.php	EventLoopTest::testSuspensionWithinCallback	ported	crates/event-loop/tests/fiber_test.rs::testSuspensionWithinCallback
+test/EventLoopTest.php	EventLoopTest::testSuspensionWithinCallbackGarbageCollection	ported	crates/event-loop/tests/fiber_test.rs::testSuspensionWithinCallbackGarbageCollection
+test/EventLoopTest.php	EventLoopTest::testSuspensionWithinCallbackGarbageCollectionSuspended	n/a: PHP's cycle collector destroys a suspended fiber that nothing can resume; Rust has no such collector	
+test/EventLoopTest.php	EventLoopTest::testSuspensionWithinFiber	ported	crates/event-loop/tests/fiber_test.rs::testSuspensionWithinFiber
+test/EventLoopTest.php	EventLoopTest::testSuspensionWithinQueue	ported	crates/event-loop/tests/fiber_test.rs::testSuspensionWithinQueue
+test/EventLoopTest.php	EventLoopTest::testTimerCallbackDoesNotRunInsideDirectlyResumedFiber	n/a: uses a PHP \Fiber object directly; the port has only suspensions	
 test/FiberLocalTest.php	FiberLocalTest::test	ported	crates/event-loop/tests/fiber_local_test.rs::test
 test/FiberLocalTest.php	FiberLocalTest::testCallbackFiberClear	ported	crates/event-loop/tests/fiber_local_test.rs::testCallbackFiberClear
 test/FiberLocalTest.php	FiberLocalTest::testInitializeThrow	ported	crates/event-loop/tests/fiber_local_test.rs::testInitializeThrow
 test/FiberLocalTest.php	FiberLocalTest::testInitializeWithNull	ported	crates/event-loop/tests/fiber_local_test.rs::testInitializeWithNull
-test/FiberLocalTest.php	FiberLocalTest::testManualClear	n/a: suspends inside a callback, which needs PHP fibers	
-test/FiberLocalTest.php	FiberLocalTest::testMicrotaskAfterSuspension	n/a: suspends inside a callback, which needs PHP fibers	
+test/FiberLocalTest.php	FiberLocalTest::testManualClear	ported	crates/event-loop/tests/fiber_test.rs::testManualClear
+test/FiberLocalTest.php	FiberLocalTest::testMicrotaskAfterSuspension	ported	crates/event-loop/tests/fiber_test.rs::testMicrotaskAfterSuspension
 test/FiberLocalTest.php	FiberLocalTest::testMicrotaskFiberClear	ported	crates/event-loop/tests/fiber_local_test.rs::testMicrotaskFiberClear
