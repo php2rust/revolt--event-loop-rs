@@ -203,7 +203,12 @@ impl EventLoop {
         }
     }
 
-    /// `enable()`.
+    /// `enable()`: makes a disabled callback active again, from the next tick.
+    /// Returns the identifier.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidCallbackError` for an unknown identifier.
     pub fn enable(callback_id: &str) -> Result<String, Thrown> {
         driver::with(|driver| {
             let result = driver.enable(callback_id);
@@ -211,7 +216,9 @@ impl EventLoop {
         })
     }
 
-    /// `disable()`.
+    /// `disable()`: the callback does not run until [`EventLoop::enable`]. It
+    /// keeps its identifier and its memory: cancel a callback that is no longer
+    /// necessary. An unknown identifier is ignored. Returns the identifier.
     pub fn disable(callback_id: &str) -> String {
         driver::with(|driver| {
             if let Some(traces) = &mut driver.traces {
@@ -221,7 +228,8 @@ impl EventLoop {
         })
     }
 
-    /// `cancel()`.
+    /// `cancel()`: removes the callback. Its identifier is not valid after this.
+    /// An unknown identifier is ignored.
     #[track_caller]
     pub fn cancel(callback_id: &str) {
         let location = Location::caller();
@@ -235,7 +243,12 @@ impl EventLoop {
         drop(removed);
     }
 
-    /// `reference()`.
+    /// `reference()`: the callback keeps the loop running while it is enabled,
+    /// which is the default. Returns the identifier.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidCallbackError` for an unknown identifier.
     pub fn reference(callback_id: &str) -> Result<String, Thrown> {
         driver::with(|driver| {
             let result = driver.reference(callback_id);
@@ -243,7 +256,9 @@ impl EventLoop {
         })
     }
 
-    /// `unreference()`.
+    /// `unreference()`: the callback does not keep the loop running, for example
+    /// a timer for cleanup. An unknown identifier is ignored. Returns the
+    /// identifier.
     pub fn unreference(callback_id: &str) -> String {
         driver::with(|driver| {
             if let Some(traces) = &mut driver.traces {
@@ -298,22 +313,34 @@ impl EventLoop {
         driver::with(|driver| driver.traces.as_ref().map(Tracing::dump))
     }
 
-    /// `getIdentifiers()`.
+    /// `getIdentifiers()`: of all callbacks that are not cancelled.
     pub fn get_identifiers() -> Vec<String> {
         driver::with(|driver| driver.get_identifiers())
     }
 
-    /// `getType()`.
+    /// `getType()`: what the callback waits for.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidCallbackError` for an unknown identifier.
     pub fn get_type(callback_id: &str) -> Result<CallbackType, Thrown> {
         driver::with(|driver| driver.get_type(callback_id))
     }
 
     /// `isEnabled()`.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidCallbackError` for an unknown identifier.
     pub fn is_enabled(callback_id: &str) -> Result<bool, Thrown> {
         driver::with(|driver| driver.is_enabled(callback_id))
     }
 
-    /// `isReferenced()`.
+    /// `isReferenced()`: whether the callback keeps the loop running.
+    ///
+    /// # Errors
+    ///
+    /// An `InvalidCallbackError` for an unknown identifier.
     pub fn is_referenced(callback_id: &str) -> Result<bool, Thrown> {
         driver::with(|driver| driver.is_referenced(callback_id))
     }
@@ -328,7 +355,9 @@ impl EventLoop {
         driver::with(Driver::stop);
     }
 
-    /// `getSuspension()`.
+    /// `getSuspension()`: the suspension of the current callback, or of `{main}`.
+    /// It stops this function, and the loop runs other callbacks until something
+    /// resumes it.
     pub fn get_suspension() -> Suspension {
         Suspension::get()
     }

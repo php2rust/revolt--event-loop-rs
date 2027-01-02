@@ -56,7 +56,7 @@ impl<T: Clone + 'static> FiberLocal<T> {
         }
     }
 
-    /// `set()`.
+    /// `set()`: the value of the current callback, or of `{main}`.
     pub fn set(&self, value: T) {
         let fiber = current();
         let previous = LOCAL_STORAGE.with_borrow_mut(|storage| {
@@ -69,7 +69,7 @@ impl<T: Clone + 'static> FiberLocal<T> {
         drop(previous);
     }
 
-    /// `unset()`.
+    /// `unset()`: the next read calls the initializer again.
     pub fn unset(&self) {
         let fiber = current();
         let previous =
