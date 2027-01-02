@@ -3,14 +3,16 @@ name = "php2rs-revolt-event-loop"
 # This crate's own version, then the version of revolt/event-loop it ports.
 version = "0.1.0+1.1.0"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of revolt/event-loop to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of revolt/event-loop: an event loop with timers, streams, signals and callbacks that can suspend. Part of https://php2rust.io. Source: https://github.com/php2rust/revolt--event-loop-rs. Original: https://github.com/revoltphp/event-loop"
 repository = "https://github.com/php2rust/revolt--event-loop-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "revolt", "event-loop", "async"]
+categories = ["asynchronous", "concurrency"]
 include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
 
